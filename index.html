@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>💪 四肢と体幹の運動マスター（国試過去問131問付き）</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-sub: #334155;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+
+      /* テーマ：ネイビー〜ロイヤルブルー〜ティール */
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --teal: #0f766e;
+      --teal-light: #f0fdfa;
+      --teal-border: #99f6e4;
+
+      /* 国試ゴールド */
+      --gold: #d97706;
+      --gold-dark: #92400e;
+      --gold-bg: #fef3c7;
+      --gold-border: #f59e0b;
+
+      /* ステータス */
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #ea580c;
+      --warning-light: #fff7ed;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 12px 12px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ヘッダー */
+    .hero-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.24);
+    }
+
+    h1 { font-size: 1.12rem; font-weight: 900; margin: 0; letter-spacing: -0.02em; }
+    .header-sub { font-size: 0.69rem; opacity: 0.93; font-weight: 700; display: block; margin-top: 2px; }
+
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 20px;
+      padding: 6px 11px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* 画面・共通UI */
+    .screen { display: none; flex-direction: column; gap: 11px; flex: 1; }
+    .screen.active { display: flex; }
+
+    .section-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 13px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border-light);
+    }
+
+    .section-title {
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 0 0 9px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.24);
+    }
+    .primary-btn:active:not(:disabled) { transform: scale(0.98); }
+    .primary-btn:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; opacity: 0.7; }
+
+    .weak-btn {
+      background: var(--warning-light);
+      color: var(--warning);
+      border: 2px solid var(--warning);
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 0.87rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .secondary-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* 国試過去問ゴールドバナー */
+    .kokushi-banner-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      border: none;
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      color: #ffffff;
+      font-size: 0.83rem;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+      text-align: left;
+    }
+    .kokushi-banner-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
+    .kokushi-banner-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .kokushi-banner-sub { font-size: 0.69rem; font-weight: 800; background: rgba(255,255,255,0.24); padding: 2px 8px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.45); }
+    .kokushi-mini-track { width: 100%; height: 6px; background: rgba(255,255,255,0.3); border-radius: 999px; overflow: hidden; }
+    .kokushi-mini-fill { height: 100%; background: #ffffff; border-radius: 999px; transition: width 0.3s ease; }
+
+    /* 1段4等分タブ */
+    .game-tabs {
+      position: sticky;
+      top: 6px;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: rgba(226, 232, 240, 0.94);
+      backdrop-filter: blur(6px);
+      padding: 4px;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    .game-tab-btn {
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 2px;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .game-tab-btn.active { background: var(--card); color: var(--primary); box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+    .tab-icon { font-size: 1rem; line-height: 1.1; }
+    .tab-label { font-size: 0.64rem; font-weight: 800; white-space: nowrap; }
+
+    .tab-panel { display: none; flex-direction: column; gap: 11px; }
+    .tab-panel.active { display: flex; }
+
+    /* サブ4ボタン */
+    .sub-pills-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .sub-pill-btn {
+      background: transparent;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 2px;
+      font-size: 0.67rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sub-pill-btn.active { background: var(--card); color: var(--primary-dark); box-shadow: 0 1px 4px rgba(15,23,42,0.08); }
+
+    /* 図解ステージ */
+    .svg-stage-card {
+      background: var(--card);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.05);
+    }
+
+    .svg-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 6px 4px;
+      overflow: hidden;
+    }
+    .svg-box svg { display: block; width: 100%; height: auto; user-select: none; }
+
+    .tap-part { cursor: pointer; transition: opacity 0.15s; }
+    .tap-part:hover { opacity: 0.85; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+
+    .mode-pill-btn {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+    }
+    .mode-pill-btn.active { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+    .mode-pill-btn.active-teal { background: var(--teal-light); border-color: var(--teal); color: var(--teal); }
+    .mode-pill-btn.active-gold { background: var(--gold-bg); border-color: var(--gold); color: var(--gold-dark); }
+
+    .detail-card {
+      background: #f8fafc;
+      border: 1.5px solid var(--border-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      line-height: 1.54;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .detail-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .detail-title { font-size: 0.92rem; font-weight: 900; color: var(--text); }
+    .pill-tag {
+      font-size: 0.67rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: var(--teal-light);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+    }
+
+    /* コース選択・記録ピル */
+    .mode-list { display: flex; flex-direction: column; gap: 8px; }
+    .select-btn {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .select-btn.selected { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+    .select-btn-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .select-btn .sub { font-size: 0.68rem; font-weight: 600; color: var(--muted); }
+    .record-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 9px;
+      background: #e2e8f0;
+      color: var(--muted);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .record-pill.has-record { background: #ffffff; border: 1px solid var(--primary-border); color: var(--text); }
+    .mini-rank { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 5px; font-size: 0.7rem; font-weight: 900; }
+    .rank-S { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+    .rank-A { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); }
+    .rank-B { background: var(--success-light); color: var(--success); border: 1px solid var(--success-border); }
+
+    .intro-box {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.78rem;
+      color: #1e3a8a;
+      line-height: 1.55;
+    }
+    .best-record { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-align: center; }
+
+    /* プレイ共通 */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      border: 1px solid var(--border-light);
+      font-variant-numeric: tabular-nums;
+    }
+    .combo-badge { color: var(--gold); }
+    .miss-badge { color: var(--danger); }
+
+    .progress-track { width: 100%; height: 8px; background: #cbd5e1; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #1d4ed8, #0f766e); border-radius: 999px; transition: width 0.25s ease; }
+
+    .hint-toast {
+      min-height: 54px;
+      background: var(--danger-light);
+      border: 1px solid var(--danger-border);
+      color: #991b1b;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+      line-height: 1.45;
+    }
+    .hint-toast.show { opacity: 1; }
+    .hint-toast.ok-toast { background: var(--success-light); border-color: var(--success-border); color: #166534; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake { animation: shake 0.36s ease-in-out; }
+
+    /* 図クイズ */
+    .quiz-banner {
+      background: linear-gradient(135deg, #1e3a8a, #0f766e);
+      color: #ffffff;
+      border-radius: 13px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .quiz-banner-q { font-size: 0.92rem; font-weight: 900; line-height: 1.45; }
+    .quiz-banner-sub { font-size: 0.7rem; opacity: 0.92; margin-top: 3px; font-weight: 700; }
+
+    /* マッチング */
+    .board { display: grid; grid-template-columns: 0.92fr 1.33fr; gap: 8px; flex: 1; align-content: start; }
+    .column { display: flex; flex-direction: column; gap: 8px; }
+    .col-header { font-size: 0.71rem; text-align: center; color: var(--muted); font-weight: 800; }
+    .match-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 7px;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.79rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.25s;
+      user-select: none;
+      line-height: 1.3;
+    }
+    .match-card.answer-card { font-size: 0.71rem; font-weight: 700; }
+    .match-card.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); transform: scale(1.02); }
+    .match-card.correct { border-color: var(--success); background: var(--success-light); color: var(--success); opacity: 0; pointer-events: none; }
+    .match-card.wrong { border-color: var(--danger); background: var(--danger-light); color: var(--danger); animation: shake 0.35s; }
+
+    /* 仕分け */
+    .question-stage { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+    .prompt-card {
+      background: var(--card);
+      border: 2px solid var(--border-light);
+      border-radius: 18px;
+      padding: 22px 16px 24px;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 5px 14px rgba(15,23,42,0.06);
+    }
+    .prompt-card.flash-ok { background: var(--success-light); border-color: var(--success); }
+    .prompt-card.flash-ng { background: var(--danger-light); border-color: var(--danger); animation: shake 0.36s; }
+    .category-pill { background: #f1f5f9; color: var(--muted); font-size: 0.71rem; font-weight: 800; padding: 3px 11px; border-radius: 20px; margin-bottom: 10px; border: 1px solid var(--border-light); }
+    .prompt-text { font-size: 1.02rem; font-weight: 900; color: var(--text); line-height: 1.5; }
+
+    .choice-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .choice-btn {
+      border-radius: 14px;
+      padding: 15px 6px;
+      min-height: 86px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-weight: 900;
+      text-align: center;
+    }
+    .choice-btn.btn-left { background: var(--primary-light); border: 2.5px solid var(--primary); color: var(--primary-dark); }
+    .choice-btn.btn-right { background: var(--warning-light); border: 2.5px solid var(--warning); color: #9a3412; }
+    .choice-main { font-size: 0.92rem; }
+    .choice-sub { font-size: 0.67rem; font-weight: 700; opacity: 0.85; }
+    .key-guide { text-align: center; font-size: 0.69rem; color: var(--muted); font-weight: 600; }
+
+    /* まとめ図鑑（横書き崩れ完全防止） */
+    .rules-stack { display: flex; flex-direction: column; gap: 8px; }
+    .rule-card {
+      display: block;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.77rem;
+      line-height: 1.65;
+    }
+    .rule-title { display: block; color: var(--primary-dark); font-size: 0.81rem; font-weight: 900; margin-bottom: 4px; }
+    .rule-body { display: block; line-height: 1.72; color: var(--text-sub); }
+    .rule-body strong { display: inline; color: var(--primary-dark); font-weight: 900; }
+
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; border: 1px solid var(--border-light); }
+    .cheat-table { width: 100%; min-width: 470px; border-collapse: collapse; font-size: 0.71rem; line-height: 1.44; background: var(--card); }
+    .cheat-table th, .cheat-table td { padding: 7px 7px; border-bottom: 1px solid var(--border-light); text-align: left; vertical-align: top; }
+    .cheat-table thead th { background: #f1f5f9; font-weight: 900; }
+    .cheat-table td.cell-head { font-weight: 900; background: #f8fafc; white-space: nowrap; }
+    .cheat-table tr:last-child td { border-bottom: none; }
+
+    .search-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 0.83rem; background: #f8fafc; margin-bottom: 8px; outline: none; }
+    .filter-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 9px; }
+    .filter-chip { background: #f8fafc; border: 1px solid var(--border); color: var(--muted); border-radius: 20px; padding: 5px 10px; font-size: 0.69rem; font-weight: 800; cursor: pointer; }
+    .filter-chip.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+    .cheat-list { display: flex; flex-direction: column; gap: 7px; }
+    .cheat-item { background: var(--card); border: 1px solid var(--border-light); border-radius: 10px; padding: 9px 11px; font-size: 0.76rem; display: flex; flex-direction: column; gap: 3px; }
+    .cheat-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .cheat-name { font-size: 0.86rem; font-weight: 900; }
+    .cat-tag { font-size: 0.63rem; font-weight: 800; padding: 2px 7px; border-radius: 20px; background: var(--primary-light); color: var(--primary-dark); }
+
+    .group-card { background: var(--teal-light); border: 1.5px dashed var(--teal); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 0.78rem; }
+    .group-card:last-child { margin-bottom: 0; }
+    .group-q { font-weight: 800; margin-bottom: 6px; }
+    .toggle-answer-btn { background: #ffffff; border: 1px solid var(--teal); color: var(--teal); border-radius: 8px; padding: 5px 11px; font-size: 0.75rem; font-weight: 800; cursor: pointer; }
+    .group-ans { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--teal-border); color: #134e4a; line-height: 1.52; }
+    .group-ans.open { display: block; }
+
+    /* リザルト */
+    .result-hero { text-align: center; padding: 15px; background: var(--card); border-radius: 14px; border: 1px solid var(--border-light); }
+    .new-record-badge { display: inline-block; background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); font-size: 0.73rem; font-weight: 800; padding: 3px 10px; border-radius: 20px; margin-bottom: 5px; }
+    .rank-badge { display: inline-block; font-size: 2.8rem; font-weight: 900; line-height: 1.05; margin: 4px 0; }
+    .rank-badge.S { color: #d97706; }
+    .rank-badge.A { color: #1d4ed8; }
+    .rank-badge.B { color: #16a34a; }
+    .stats-row { display: flex; justify-content: space-around; margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; font-size: 0.77rem; color: var(--muted); }
+    .stats-row strong { display: block; font-size: 0.96rem; color: var(--text); margin-top: 2px; }
+    .review-item { border-bottom: 1px solid var(--border-light); padding: 8px 0; font-size: 0.77rem; line-height: 1.5; }
+    .review-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .review-name { font-weight: 900; font-size: 0.84rem; color: var(--danger); margin-bottom: 2px; }
+    .perfect-box { background: var(--success-light); border: 1px solid var(--success-border); color: #166534; border-radius: 12px; padding: 12px; text-align: center; font-size: 0.83rem; font-weight: 800; }
+
+    /* 国試過去問オーバーレイ（全131問） */
+    .kokushi-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 1000; display: none; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .kokushi-overlay.open { display: block; }
+    .kokushi-inner { max-width: 640px; margin: 0 auto; min-height: 100vh; padding: 14px 12px 28px; display: flex; flex-direction: column; gap: 12px; }
+    .kokushi-view { display: none; flex-direction: column; gap: 12px; flex: 1; }
+    .kokushi-view.active { display: flex; }
+
+    .kokushi-hero-card { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 2px solid #f59e0b; border-radius: 16px; padding: 15px; display: flex; flex-direction: column; gap: 9px; }
+    .kokushi-hero-title { font-size: 0.98rem; font-weight: 900; color: #92400e; margin: 0; }
+    .kokushi-progress-row { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 800; color: #92400e; }
+    .kokushi-progress-track { width: 100%; height: 10px; background: rgba(255,255,255,0.85); border-radius: 999px; overflow: hidden; border: 1px solid #fcd34d; }
+    .kokushi-progress-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #d97706); border-radius: 999px; transition: width 0.3s ease; }
+
+    .kokushi-course-btn {
+      width: 100%;
+      background: var(--card);
+      border: 2px solid var(--border-light);
+      border-radius: 13px;
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .kokushi-course-btn:disabled { opacity: 0.45; cursor: not-allowed; background: #f1f5f9; }
+    .kokushi-course-btn.primary-course { border-color: #f59e0b; background: #fffbeb; }
+    .kokushi-course-btn.weak-course { border-color: #ea580c; background: #fff7ed; }
+    .kokushi-course-main { font-size: 0.87rem; font-weight: 900; color: var(--text); display: block; }
+    .kokushi-course-sub { font-size: 0.69rem; font-weight: 700; color: var(--muted); display: block; margin-top: 2px; }
+
+    .kokushi-play-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--border-light); border-radius: 12px; padding: 9px 12px; font-size: 0.79rem; font-weight: 800; }
+    .kokushi-meta-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .kokushi-meta-badge { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; padding: 2px 8px; border-radius: 8px; font-size: 0.71rem; font-weight: 900; }
+    .kokushi-type-badge { padding: 2px 8px; border-radius: 8px; font-size: 0.69rem; font-weight: 900; }
+    .kokushi-type-badge.single { background: var(--primary-light); color: var(--primary-dark); border: 1px solid var(--primary-border); }
+    .kokushi-type-badge.multi { background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; }
+    .kokushi-cat-badge { padding: 2px 7px; border-radius: 8px; font-size: 0.68rem; font-weight: 900; background: #f1f5f9; color: #334155; }
+
+    .kokushi-question-card { background: var(--card); border: 1px solid var(--border-light); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .kokushi-question-text { font-size: 0.94rem; font-weight: 800; line-height: 1.56; margin: 0; }
+    .kokushi-fig-box { background: #f8fafc; border: 1px solid var(--border-light); border-radius: 10px; padding: 6px; }
+    .kokushi-fig-box svg { display: block; width: 100%; max-height: 220px; height: auto; }
+
+    .kokushi-choices-list { display: flex; flex-direction: column; gap: 8px; }
+    .kokushi-choice-btn {
+      width: 100%;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .kokushi-choice-btn:disabled { cursor: default; }
+    .kokushi-choice-num { width: 26px; height: 26px; border-radius: 50%; background: #f1f5f9; color: var(--muted); font-size: 0.77rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid var(--border); }
+    .kokushi-choice-btn.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+    .kokushi-choice-btn.selected .kokushi-choice-num { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .kokushi-choice-btn.is-correct { border-color: var(--success); background: var(--success-light); color: #166534; }
+    .kokushi-choice-btn.is-correct .kokushi-choice-num { background: var(--success); color: #ffffff; border-color: var(--success); }
+    .kokushi-choice-btn.is-wrong { border-color: var(--danger); background: var(--danger-light); color: #991b1b; }
+    .kokushi-choice-btn.is-wrong .kokushi-choice-num { background: var(--danger); color: #ffffff; border-color: var(--danger); }
+
+    .kokushi-explain-card { background: var(--card); border-radius: 14px; padding: 14px; border: 2px solid var(--border-light); display: none; flex-direction: column; gap: 10px; }
+    .kokushi-explain-card.open { display: flex; }
+    .kokushi-explain-card.ok { border-color: var(--success-border); background: #f0fdf4; }
+    .kokushi-explain-card.ng { border-color: var(--danger-border); background: #fef2f2; }
+    .kokushi-judge-title { font-size: 1rem; font-weight: 900; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .kokushi-judge-title.ok { color: #15803d; }
+    .kokushi-judge-title.ng { color: #b91c1c; }
+    .kokushi-multi-note { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; border-radius: 8px; padding: 6px 10px; font-size: 0.73rem; font-weight: 800; }
+    .kokushi-point-box { background: #ffffff; border-radius: 10px; padding: 10px 11px; border: 1px solid var(--border-light); font-size: 0.8rem; line-height: 1.54; }
+    .kokushi-next-btn { background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; border: none; border-radius: 12px; padding: 13px; font-size: 0.92rem; font-weight: 900; cursor: pointer; width: 100%; }
+
+    footer { text-align: center; padding: 20px 10px 8px; color: #64748b; font-size: 12px; margin-top: auto; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ヘッダー -->
+    <header class="hero-header">
+      <div>
+        <h1>💪 四肢と体幹の運動マスター</h1>
+        <span class="header-sub">筋の作用・回旋・呼吸・遠心性収縮・国試過去問131問</span>
+      </div>
+      <button id="soundToggle" class="sound-btn" type="button">🔊 音 ON</button>
+    </header>
+
+    <!-- ==========================================
+         1. トップ画面
+         ========================================== -->
+    <section id="startScreen" class="screen active">
+      <!-- 国試過去問ゴールドバナー -->
+      <button id="kokushiEntryBtn" class="kokushi-banner-btn" type="button">
+        <div class="kokushi-banner-top">
+          <span class="kokushi-banner-left">
+            <span>🎓 国家試験 過去問モード（全131問収録・図問題8問再現）</span>
+            <span id="kokushiEntryBadge" class="kokushi-banner-sub">クリア済 0 / 131問</span>
+          </span>
+          <span>▶</span>
+        </div>
+        <div class="kokushi-mini-track">
+          <div id="kokushiEntryMiniBar" class="kokushi-mini-fill" style="width: 0%;"></div>
+        </div>
+      </button>
+
+      <!-- 1段4等分タブ -->
+      <nav class="game-tabs" aria-label="学習モード切替">
+        <button id="tabVisualBtn" class="game-tab-btn active" type="button"><span class="tab-icon">📊</span><span class="tab-label">図解＆クイズ</span></button>
+        <button id="tabMatchBtn" class="game-tab-btn" type="button"><span class="tab-icon">⚡</span><span class="tab-label">マッチング</span></button>
+        <button id="tabSortBtn" class="game-tab-btn" type="button"><span class="tab-icon">🎯</span><span class="tab-label">高速仕分け</span></button>
+        <button id="tabSummaryBtn" class="game-tab-btn" type="button"><span class="tab-icon">📖</span><span class="tab-label">まとめ図鑑</span></button>
+      </nav>
+
+      <!-- ==========================================
+           タブ①：📊 図解＆クイズ（4サブモード）
+           ========================================== -->
+      <div id="panelVisual" class="tab-panel active">
+        <div class="sub-pills-4">
+          <button id="subMapBtn" class="sub-pill-btn active" type="button">🔄 対比マップ</button>
+          <button id="subTwistBtn" class="sub-pill-btn" type="button">🦵 ねじれ対比</button>
+          <button id="subRespBtn" class="sub-pill-btn" type="button">🫁 呼吸＆遠心</button>
+          <button id="subQuizBtn" class="sub-pill-btn" type="button">🎯 図クイズ</button>
+        </div>
+
+        <!-- サブ1：🔄 対比マップ（肩甲骨＆体幹回旋） -->
+        <div id="mapView" class="svg-stage-card">
+          <div style="font-size:0.78rem; font-weight:900; color:var(--primary-dark);">① 肩甲骨の運動と作用筋（背面図）</div>
+          <div class="grid-3">
+            <button class="mode-pill-btn active" type="button" data-scap="upRot">上方回旋</button>
+            <button class="mode-pill-btn" type="button" data-scap="downRot">下方回旋</button>
+            <button class="mode-pill-btn" type="button" data-scap="elev">挙上</button>
+            <button class="mode-pill-btn" type="button" data-scap="depr">下制</button>
+            <button class="mode-pill-btn" type="button" data-scap="abd">外転(前方)</button>
+            <button class="mode-pill-btn" type="button" data-scap="add">内転(後方)</button>
+          </div>
+          <div class="svg-box"><svg id="scapSvg" viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg"></svg></div>
+          <div id="scapDetail" class="detail-card"></div>
+
+          <div style="font-size:0.78rem; font-weight:900; color:var(--teal); margin-top:4px;">② 体幹・頸部の回旋（同側 vs 対側）</div>
+          <div class="grid-2">
+            <button id="rotRightBtn" class="mode-pill-btn active-teal" type="button">↻ 右回旋（右を向く）</button>
+            <button id="rotLeftBtn" class="mode-pill-btn" type="button">↺ 左回旋（左を向く）</button>
+          </div>
+          <div class="svg-box"><svg id="rotSvg" viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg"></svg></div>
+          <div id="rotDetail" class="detail-card" style="border-left-color:var(--teal);"></div>
+        </div>
+
+        <!-- サブ2：🦵 下肢・上肢の「ねじれ」対比図 -->
+        <div id="twistView" class="svg-stage-card" style="display:none;">
+          <div class="grid-3">
+            <button id="twKneeBtn" class="mode-pill-btn active" type="button">🦵 膝の内外旋</button>
+            <button id="twFootBtn" class="mode-pill-btn" type="button">🦶 足の内外がえし</button>
+            <button id="twArmBtn" class="mode-pill-btn" type="button">💪 前腕の回内外</button>
+          </div>
+          <div class="svg-box"><svg id="twistSvg" viewBox="0 0 360 225" xmlns="http://www.w3.org/2000/svg"></svg></div>
+          <div id="twistDetail" class="detail-card"></div>
+        </div>
+
+        <!-- サブ3：🫁 呼吸筋4分類 ＆ 🏋️ 遠心性収縮シミュレーター -->
+        <div id="respView" class="svg-stage-card" style="display:none;">
+          <div style="font-size:0.78rem; font-weight:900; color:var(--primary-dark);">① 呼吸筋の4分類</div>
+          <div class="grid-4">
+            <button class="mode-pill-btn active" type="button" data-resp="qIn">安静吸気</button>
+            <button class="mode-pill-btn" type="button" data-resp="qEx">安静呼気</button>
+            <button class="mode-pill-btn" type="button" data-resp="fIn">努力吸気</button>
+            <button class="mode-pill-btn" type="button" data-resp="fEx">努力呼気</button>
+          </div>
+          <div class="svg-box"><svg id="respSvg" viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg"></svg></div>
+          <div id="respDetail" class="detail-card"></div>
+
+          <div style="font-size:0.78rem; font-weight:900; color:var(--gold-dark); margin-top:4px;">② 遠心性収縮シミュレーター（重力 vs 筋収縮）</div>
+          <div class="grid-3">
+            <button class="mode-pill-btn active-gold" type="button" data-ecc="pull">懸垂下降</button>
+            <button class="mode-pill-btn" type="button" data-ecc="sit">着座・しゃがみ</button>
+            <button class="mode-pill-btn" type="button" data-ecc="arm">頭上から腕下降</button>
+          </div>
+          <div class="svg-box"><svg id="eccSvg" viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg"></svg></div>
+          <div id="eccDetail" class="detail-card" style="border-left-color:var(--gold);"></div>
+        </div>
+
+        <!-- サブ4：🎯 運動学ビジュアルクイズ（全10問） -->
+        <div id="vQuizIntroView" style="display:none; flex-direction:column; gap:11px;">
+          <div class="section-card">
+            <p class="section-title">🎯 運動学ビジュアルタップクイズ（全10問）</p>
+            <div class="intro-box">
+              肩甲骨・体幹回旋・膝＆足のねじれ・呼吸筋のSVG図上から、問題に合う<strong>筋や領域を直接タップ</strong>して回答します！
+            </div>
+          </div>
+          <button id="startVQuizBtn" class="primary-btn" type="button">🎯 ビジュアルクイズをスタート！（全10問）</button>
+          <div id="vQuizBestText" class="best-record"></div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           タブ②：⚡ マッチング（全36ペア）
+           ========================================== -->
+      <div id="panelMatch" class="tab-panel">
+        <div class="section-card">
+          <p class="section-title">コースを選ぶ（全36ペア・5ペアずつ出題）</p>
+          <div id="matchCourseList" class="mode-list"></div>
+        </div>
+        <button id="startMatchBtn" class="primary-btn" type="button">マッチングをスタート！</button>
+        <button id="weakMatchBtn" class="weak-btn" type="button" style="display:none;">
+          🔥 弱点だけ復習（<span id="weakMatchCount">0</span>ペア）
+        </button>
+        <div id="matchBestText" class="best-record"></div>
+      </div>
+
+      <!-- ==========================================
+           タブ③：🎯 高速仕分け（3コース）
+           ========================================== -->
+      <div id="panelSort" class="tab-panel">
+        <div class="section-card">
+          <p class="section-title">コースを選ぶ（3コース・計42問）</p>
+          <div id="sortCourseList" class="mode-list"></div>
+        </div>
+        <button id="startSortBtn" class="primary-btn" type="button">高速仕分けをスタート！</button>
+        <button id="weakSortBtn" class="weak-btn" type="button" style="display:none;">
+          🔥 弱点だけ復習（<span id="weakSortCount">0</span>問）
+        </button>
+        <div id="sortBestText" class="best-record"></div>
+      </div>
+
+      <!-- ==========================================
+           タブ④：📖 まとめ図鑑（131問攻略チートシート）
+           ========================================== -->
+      <div id="panelSummary" class="tab-panel">
+        <div class="section-card" style="padding:12px;">
+          <p class="section-title">① 131問攻略・国試の5大鉄則カード</p>
+          <div class="rules-stack">
+            <div class="rule-card">
+              <div class="rule-title">① 肩甲骨の上方回旋 vs 下方回旋</div>
+              <div class="rule-body">
+                <strong>上方回旋</strong>＝<strong>前鋸筋・僧帽筋（上部・下部）</strong> ／ <strong>下方回旋</strong>＝<strong>菱形筋・小胸筋・肩甲挙筋</strong>。前鋸筋は肩甲骨を胸郭に押し付ける作用も持つ！
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-title">② 体幹・頸部の同側回旋 vs 対側回旋</div>
+              <div class="rule-body">
+                <strong>同側回旋</strong>＝<strong>内腹斜筋・板状筋・脊柱起立筋</strong> ／ <strong>対側回旋</strong>＝<strong>外腹斜筋・胸鎖乳突筋・多裂筋</strong>。<strong>腰方形筋</strong>は側屈のみで<strong>回旋しない</strong>！
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-title">③ 下肢の内外旋＆足部の内外がえし</div>
+              <div class="rule-body">
+                膝内旋＝鵞足（縫工・薄・半腱）・半膜・膝窩筋 ／ 膝外旋＝<strong>大腿二頭筋・大腿筋膜張筋</strong>。<br>
+                足内がえし＝<strong>後脛骨筋・前脛骨筋・長趾屈筋・長母趾屈筋・長母趾伸筋</strong> ／ 足外がえし＝<strong>長/短/第3腓骨筋・長趾伸筋</strong>。
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-title">④ 呼吸筋の4分類（安静 vs 努力）</div>
+              <div class="rule-body">
+                安静吸気＝<strong>横隔膜・外肋間筋</strong> ／ 安静呼気＝<strong>筋弛緩</strong> ／ 努力吸気＝<strong>胸鎖乳突筋・斜角筋・大小胸筋・僧帽筋・肩甲挙筋・内肋間筋前部</strong> ／ 努力呼気＝<strong>腹筋群・内肋間筋横後部・胸横筋・肋下筋</strong>。
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-title">⑤ 遠心性収縮＆ストレッチの見分け方</div>
+              <div class="rule-body">
+                <strong>遠心性収縮</strong>＝重力に抗してゆっくり下ろすブレーキ（懸垂下降＝上腕二頭筋/広背筋、着座＝大腿四頭筋、しゃがみ＝ヒラメ筋、腕下降＝三角筋前部）。<strong>ストレッチ</strong>は作用と完全に逆の肢位！
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card" style="padding:12px;">
+          <p class="section-title">② 部位別・主要筋の作用まとめ表</p>
+          <div class="table-scroll">
+            <table class="cheat-table">
+              <thead><tr><th>部位</th><th>主な作用と代表筋（国試頻出）</th></tr></thead>
+              <tbody>
+                <tr><td class="cell-head">肩甲帯</td><td>挙上：僧帽上・肩甲挙・菱形 ／ 下制：僧帽下・小胸・鎖骨下・広背 ／ 外転：前鋸・小胸</td></tr>
+                <tr><td class="cell-head">肩関節</td><td>外転：三角筋中・棘上 ／ 外旋：<strong>棘下・小円</strong>・三角後 ／ 内旋：<strong>肩甲下・大円・広背・大胸</strong></td></tr>
+                <tr><td class="cell-head">肘・前腕</td><td>肘屈曲のみ：<strong>上腕筋</strong> ／ 回外：上腕二頭・回外筋 ／ 回内：円/方形回内・橈側手根屈 ／ 両方：<strong>腕橈骨筋</strong></td></tr>
+                <tr><td class="cell-head">手指</td><td>内在筋プラス（MP屈＋IP伸）：<strong>虫様筋・骨間筋</strong> ／ 横つまみ：<strong>第1背側骨間筋</strong> ／ DIP屈：深指屈筋</td></tr>
+                <tr><td class="cell-head">股関節</td><td>内旋：<strong>小殿筋</strong>・中殿・TFL・半腱/半膜 ／ 外旋：<strong>大殿・深層外旋6筋・縫工・腸腰筋</strong></td></tr>
+                <tr><td class="cell-head">膝・足部</td><td>膝屈＋足底屈：<strong>腓腹筋・足底筋</strong> ／ 内側縦アーチ：後脛骨筋・長趾屈筋 ／ 横・外側：<strong>長腓骨筋</strong></td></tr>
+                <tr><td class="cell-head">体幹・咀嚼</td><td>体幹伸展制限：<strong>前縦靱帯</strong> ／ 咀嚼4筋：咬・側頭・内側翼突（閉口）、<strong>外側翼突筋（開口・前突）</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="section-card" style="padding:12px;">
+          <p class="section-title">
+            <span>③ 全36項目チートシート（検索・フィルタ）</span>
+            <span id="summaryCountText" style="color:var(--primary);">36項目</span>
+          </p>
+          <input id="summarySearch" class="search-input" type="search" placeholder="キーワード検索（例：前鋸筋、腕橈骨筋、外腹斜筋、遠心性…）">
+          <div id="summaryFilters" class="filter-chips"></div>
+          <div id="cheatList" class="cheat-list"></div>
+        </div>
+
+        <div class="section-card" style="padding:12px;">
+          <p class="section-title">④ 授業内グループ学習お題（3問）</p>
+          <div id="summaryGroupTopics"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         2. プレイ画面（🎯 図タップクイズ）
+         ========================================== -->
+    <section id="vQuizScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="vqTimer">0.0</span>秒</span>
+        <span>問題 <span id="vqProgress">1 / 10</span></span>
+        <span class="miss-badge">ミス <span id="vqMiss">0</span>回</span>
+      </div>
+      <div class="quiz-banner">
+        <div id="vqPrompt" class="quiz-banner-q">問題文</div>
+        <div class="quiz-banner-sub">図上の該当する筋・エリアを直接タップしよう</div>
+      </div>
+      <div class="svg-stage-card">
+        <div class="svg-box"><svg id="vqSvg" viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg"></svg></div>
+      </div>
+      <div id="vqToast" class="hint-toast"></div>
+      <button id="quitVqBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         3. プレイ画面（⚡ マッチング）
+         ========================================== -->
+    <section id="matchPlayScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="matchTimer">0.0</span>秒</span>
+        <span>残り <span id="matchRemaining">0</span>ペア</span>
+        <span class="combo-badge">🔥 <span id="matchCombo">0</span>連続</span>
+      </div>
+      <div class="progress-track"><div id="matchProgressBar" class="progress-fill" style="width:0%;"></div></div>
+      <div class="board">
+        <div class="column"><div class="col-header">筋名・運動</div><div id="matchLeftCol" class="column"></div></div>
+        <div class="column"><div class="col-header">作用・特徴</div><div id="matchRightCol" class="column"></div></div>
+      </div>
+      <div id="matchHintToast" class="hint-toast"></div>
+      <button id="quitMatchBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         4. プレイ画面（🎯 高速仕分け）
+         ========================================== -->
+    <section id="sortPlayScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="sortTimer">0.0</span>秒</span>
+        <span>問題 <span id="sortProgress">1 / 16</span></span>
+        <span class="miss-badge">ミス <span id="sortMiss">0</span>回</span>
+      </div>
+      <div class="progress-track"><div id="sortProgressBar" class="progress-fill" style="width:0%;"></div></div>
+      <div class="question-stage">
+        <div id="sortPromptCard" class="prompt-card">
+          <span id="sortCatPill" class="category-pill">仕分け</span>
+          <div id="sortPromptText" class="prompt-text">問題文</div>
+        </div>
+        <div id="sortChoiceWrap" class="choice-row-2"></div>
+        <div class="key-guide">PCはキーボードの「←」「→」キーでも操作できます</div>
+      </div>
+      <div id="sortHintToast" class="hint-toast"></div>
+      <button id="quitSortBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         5. 共通リザルト画面
+         ========================================== -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div id="newRecordBadge" class="new-record-badge" style="display:none;">🎉 ベスト記録更新！</div>
+        <div style="font-size:0.78rem; font-weight:700; color:var(--muted);">クリアランク</div>
+        <div id="rankBadge" class="rank-badge S">S</div>
+        <div id="resultSub" style="font-size:0.83rem; font-weight:800;"></div>
+        <div class="stats-row">
+          <div>クリアタイム<strong id="finalTime">0.0秒</strong></div>
+          <div>ミス回数<strong id="finalMiss">0回</strong></div>
+          <div><span id="finalThirdLabel">正答率</span><strong id="finalThirdValue">100%</strong></div>
+        </div>
+      </div>
+      <div class="section-card">
+        <p id="reviewSectionTitle" class="section-title">今回ミスした項目</p>
+        <div id="reviewList"></div>
+      </div>
+      <button id="retryBtn" class="primary-btn" type="button">もう一度チャレンジ</button>
+      <button id="backHomeBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <footer>&copy;Created by Shunsuke Usui</footer>
+  </div>
+
+  <!-- ==========================================
+       6. 国家試験 過去問モード（全131問・全画面オーバーレイ）
+       ========================================== -->
+  <div id="kokushiOverlay" class="kokushi-overlay" role="dialog" aria-modal="true" aria-label="国家試験過去問モード">
+    <div class="kokushi-inner">
+      <div id="kokushiStartView" class="kokushi-view active">
+        <button id="kokushiCloseBtn" class="secondary-btn" type="button">← 基礎学習に戻る</button>
+        <div class="kokushi-hero-card">
+          <h2 class="kokushi-hero-title">🎓 国家試験 過去問モード（全131問完全収録）</h2>
+          <div class="kokushi-progress-row">
+            <span id="kokushiStartProgressText">クリア済 0 / 131問</span>
+            <span id="kokushiStartProgressPct">0%</span>
+          </div>
+          <div class="kokushi-progress-track">
+            <div id="kokushiStartProgressBar" class="kokushi-progress-fill" style="width:0%;"></div>
+          </div>
+        </div>
+        <div class="section-card" style="display:flex; flex-direction:column; gap:7px;">
+          <p class="section-title" style="margin-bottom:2px;">コースを選ぶ（7コース）</p>
+          <button id="kBtnRand10" class="kokushi-course-btn primary-course" type="button"><div><span class="kokushi-course-main">🔥 全131問 ランダム10問</span><span class="kokushi-course-sub">スキマ時間3分で実力チェック</span></div><span>▶</span></button>
+          <button id="kBtnRand20" class="kokushi-course-btn primary-course" type="button"><div><span class="kokushi-course-main">🔥 全131問 ランダム20問</span><span class="kokushi-course-sub">本番形式のボリューム演習</span></div><span>▶</span></button>
+          <button id="kBtnUpper" class="kokushi-course-btn" type="button"><div><span class="kokushi-course-main">💪 上肢・肩甲帯だけ（<span id="cntU">0</span>問）</span><span class="kokushi-course-sub">肩甲骨・肩・肘・前腕・手指</span></div><span>▶</span></button>
+          <button id="kBtnLower" class="kokushi-course-btn" type="button"><div><span class="kokushi-course-main">🦵 下肢・足部だけ（<span id="cntL">0</span>問）</span><span class="kokushi-course-sub">股関節・膝関節・足部アーチ・内外がえし</span></div><span>▶</span></button>
+          <button id="kBtnTrunk" class="kokushi-course-btn" type="button"><div><span class="kokushi-course-main">🧍 体幹・頸部・顔面・咀嚼（<span id="cntT">0</span>問）</span><span class="kokushi-course-sub">体幹回旋・脊柱靱帯・表情筋・咀嚼筋</span></div><span>▶</span></button>
+          <button id="kBtnResp" class="kokushi-course-btn" type="button"><div><span class="kokushi-course-main">🫁 呼吸筋・収縮様式・その他（<span id="cntR">0</span>問）</span><span class="kokushi-course-sub">吸気/呼気筋・遠心性収縮・筋線維・歩行筋</span></div><span>▶</span></button>
+          <button id="kBtnWeak" class="kokushi-course-btn weak-course" type="button" disabled><div><span class="kokushi-course-main">⚠️ 弱点だけ復習（<span id="kWeakCount">0</span>問）</span><span class="kokushi-course-sub">正解すると自動で弱点リストから解除</span></div><span>▶</span></button>
+        </div>
+      </div>
+
+      <div id="kokushiPlayView" class="kokushi-view">
+        <div class="kokushi-play-header">
+          <div class="kokushi-meta-group">
+            <span id="kMetaBadge" class="kokushi-meta-badge">第42回 午後 40</span>
+            <span id="kCatBadge" class="kokushi-cat-badge">体幹</span>
+            <span id="kTypeBadge" class="kokushi-type-badge single">1つ選べ</span>
+          </div>
+          <span id="kPlayProgress" style="color:var(--muted);">1 / 10</span>
+        </div>
+        <div class="kokushi-question-card">
+          <p id="kQuestionText" class="kokushi-question-text"></p>
+          <div id="kFigBox" class="kokushi-fig-box" style="display:none;"></div>
+        </div>
+        <div id="kChoicesList" class="kokushi-choices-list"></div>
+        <button id="kSubmitBtn" class="primary-btn" type="button" disabled>解答を決定</button>
+        <div id="kExplainCard" class="kokushi-explain-card">
+          <div id="kJudgeTitle" class="kokushi-judge-title"></div>
+          <div id="kMultiNote" class="kokushi-multi-note" style="display:none;"></div>
+          <div id="kPointBox" class="kokushi-point-box"></div>
+          <button id="kNextBtn" class="kokushi-next-btn" type="button">次の問題へ ▶</button>
+        </div>
+        <button id="kQuitBtn" class="secondary-btn" type="button">過去問トップに戻る</button>
+      </div>
+
+      <div id="kokushiResultView" class="kokushi-view">
+        <div class="result-hero">
+          <div style="font-size:0.8rem; font-weight:700; color:var(--muted);">国試過去問 チャレンジ結果</div>
+          <div id="kRankBadge" class="rank-badge S">S</div>
+          <div id="kResultSub" style="font-size:0.84rem; font-weight:800;"></div>
+          <div class="stats-row">
+            <div>正答数<strong id="kFinalScore">0 / 10問</strong></div>
+            <div>正答率<strong id="kFinalRate">0%</strong></div>
+            <div>累計クリア<strong id="kFinalCleared">0 / 131問</strong></div>
+          </div>
+        </div>
+        <div class="section-card">
+          <p id="kMissTitle" class="section-title">今回間違えた問題</p>
+          <div id="kMissList"></div>
+        </div>
+        <button id="kResultWeakBtn" class="weak-btn" type="button" style="display:none;">⚠️ 今回の間違いを復習（<span id="kResultWeakCount">0</span>問）</button>
+        <button id="kToTopBtn" class="kokushi-next-btn" type="button">過去問トップへ</button>
+        <button id="kResultBackBtn" class="secondary-btn" type="button">← 基礎学習に戻る</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. 図解データ（肩甲骨・体幹回旋・ねじれ対比・呼吸筋・遠心性収縮・図クイズ10問）
+       ========================================================================= */
+    const SCAP_DATA = {
+      upRot:   { name:"上方回旋", muscles:"前鋸筋・僧帽筋（上部・下部）", rot:-20, dx:8, dy:-4, point:"上肢挙上時に肩甲上腕リズム（2:1）で必須！前鋸筋と僧帽筋上部の共通作用。" },
+      downRot: { name:"下方回旋", muscles:"菱形筋・小胸筋・肩甲挙筋", rot:18, dx:-6, dy:4, point:"肩甲挙筋・菱形筋・小胸筋はすべて『下方回旋』！" },
+      elev:    { name:"挙上", muscles:"僧帽筋上部・肩甲挙筋・菱形筋", rot:0, dx:0, dy:-14, point:"肩をすくめる動き。小胸筋や僧帽筋下部は下制。" },
+      depr:    { name:"下制", muscles:"僧帽筋下部・小胸筋・鎖骨下筋・広背筋", rot:0, dx:0, dy:14, point:"菱形筋は挙上であり下制しない（第43回・48回出題）！" },
+      abd:     { name:"外転（前方突出）", muscles:"前鋸筋・小胸筋", rot:-4, dx:14, dy:0, point:"前鋸筋は肩甲骨を胸郭に押し付ける作用も持つ。" },
+      add:     { name:"内転（後方牽引）", muscles:"僧帽筋中部・菱形筋", rot:4, dx:-12, dy:0, point:"左右の肩甲骨を脊柱へ寄せる動き。" }
+    };
+
+    const TWIST_DATA = {
+      knee: { title:"🦵 膝関節の内外旋（屈曲位）", leftT:"内旋（内側へねじる）", leftM:"半腱様筋・半膜様筋・縫工筋・薄筋（鵞足）＋膝窩筋", rightT:"外旋（外側へねじる）", rightM:"大腿二頭筋・大腿筋膜張筋", point:"『大腿二頭筋＝外旋』『縫工筋・半腱・半膜・薄筋・膝窩筋＝内旋』は鉄板！" },
+      foot: { title:"🦶 足部の内外がえし（距骨下関節）", leftT:"内がえし（足底を内側へ）", leftM:"後脛骨筋・前脛骨筋・長趾屈筋・長母趾屈筋・長母趾伸筋", rightT:"外がえし（足底を外側へ）", rightM:"長腓骨筋・短腓骨筋・第3腓骨筋・長趾伸筋", point:"『脛骨筋＆長母趾伸筋＝内がえし』『腓骨筋群＆長趾伸筋＝外がえし』！" },
+      arm:  { title:"💪 前腕の回内・回外と上腕筋", leftT:"回内（手のひらを下へ）", leftM:"円回内筋・方形回内筋・橈側手根屈筋・腕橈骨筋(回外位から)", rightT:"回外（手のひらを上へ）", rightM:"上腕二頭筋・回外筋・腕橈骨筋(回内位から)", point:"腕橈骨筋は回内・回外の両方に働く！上腕筋は純粋に『肘屈曲のみ』！" }
+    };
+
+    const RESP_DATA = {
+      qIn: { name:"安静吸気", muscles:"横隔膜（主動作筋）・外肋間筋", desc:"横隔膜が収縮して下降し、外肋間筋が肋骨を引き上げ胸腔内が陰圧になる。上部胸郭は前上方へ拡張（ポンプハンドル）。" },
+      qEx: { name:"安静呼気", muscles:"筋弛緩（受動的）※内肋間筋の補助", desc:"安静時の呼気は横隔膜と外肋間筋の弛緩による肺の弾性収縮力で受動的に行われる。" },
+      fIn: { name:"努力（強制）吸気", muscles:"胸鎖乳突筋・斜角筋群・大/小胸筋・僧帽筋・肩甲挙筋・内肋間筋前部", desc:"胸郭をさらに大きく広げるため、頸部・肩甲帯の補助筋が総動員される。" },
+      fEx: { name:"努力（強制）呼気", muscles:"腹直筋・外/内腹斜筋・腹横筋・内肋間筋横後部・胸横筋・肋下筋", desc:"腹筋群が腹圧を高めて横隔膜を押し上げ、内肋間筋横後部・胸横筋が胸郭を引き下げる。" }
+    };
+
+    const ECC_DATA = {
+      pull: { name:"懸垂で体をゆっくり下ろす", muscles:"上腕二頭筋・広背筋（遠心性収縮）", desc:"重力で下に引っ張られる（肘伸展・肩屈曲方向）のを、肘屈筋（上腕二頭筋）と肩伸筋（広背筋）が伸びながらブレーキをかける！" },
+      sit:  { name:"着座・しゃがみ込む動作", muscles:"大腿四頭筋・ヒラメ筋（遠心性収縮）", desc:"重力で膝が曲がり足関節が背屈するのを、膝伸筋（大腿四頭筋）と足底屈筋（ヒラメ筋）が伸びながら制御する！" },
+      arm:  { name:"頭上の手をゆっくり下ろす", muscles:"三角筋前部線維（遠心性収縮）", desc:"重力で腕が落ちる（肩伸展方向）のを、肩屈筋である三角筋前部線維が伸びながらゆっくり下ろす！" }
+    };
+
+    const VQUIZ_DATA = [
+      { id:"vq1", type:"scap", target:"upRot",   prompt:"前鋸筋と僧帽筋上部線維に共通する肩甲骨の運動をタップ！", hint:"前鋸筋・僧帽筋（上/下部）＝上方回旋！" },
+      { id:"vq2", type:"scap", target:"downRot", prompt:"菱形筋・小胸筋・肩甲挙筋が共通して行う肩甲骨の運動をタップ！", hint:"菱形筋・小胸筋・肩甲挙筋＝下方回旋！" },
+      { id:"vq3", type:"rot",  target:"rInt",    prompt:"体幹を『右回旋』させるときに働く腹斜筋（右側）をタップ！", hint:"右回旋＝右内腹斜筋（同側）＋左外腹斜筋（対側）！" },
+      { id:"vq4", type:"rot",  target:"lExt",    prompt:"体幹を『右回旋』させるときに働く腹斜筋（左側）をタップ！", hint:"外腹斜筋は対側回旋のため、右回旋では左外腹斜筋が働く！" },
+      { id:"vq5", type:"twist",mode:"knee", target:"right", prompt:"膝関節屈曲位で『大腿二頭筋』が下腿を回旋させる方向をタップ！", hint:"大腿二頭筋・大腿筋膜張筋＝膝外旋！" },
+      { id:"vq6", type:"twist",mode:"foot", target:"left",  prompt:"『後脛骨筋・前脛骨筋・長母趾伸筋』が足部に起こす運動をタップ！", hint:"脛骨筋と長母趾伸筋はすべて『内がえし』！" },
+      { id:"vq7", type:"twist",mode:"foot", target:"right", prompt:"『長腓骨筋・短腓骨筋・第3腓骨筋』が足部に起こす運動をタップ！", hint:"腓骨筋群はすべて『外がえし』！" },
+      { id:"vq8", type:"twist",mode:"arm",  target:"right", prompt:"『上腕二頭筋』が前腕に対して行う運動をタップ！", hint:"上腕二頭筋は強力な前腕回外筋！" },
+      { id:"vq9", type:"resp", target:"fIn",     prompt:"『胸鎖乳突筋・斜角筋・小胸筋』が働く呼吸区分をタップ！", hint:"胸鎖乳突筋・斜角筋・大小胸筋＝努力吸気！" },
+      { id:"vq10",type:"resp", target:"fEx",     prompt:"『腹横筋・胸横筋・腹直筋』が働く呼吸区分をタップ！", hint:"腹筋群・胸横筋・内肋間筋横後部＝努力呼気！" }
+    ];
+
+    /* =========================================================================
+       2. マッチング（全36ペア）・高速仕分け（3コース計42問）・グループお題
+       ========================================================================= */
+    const MATCH_ITEMS = [
+      // 💪 上肢・肩甲帯（12ペア）
+      { id:"mu01", course:"u", cat:"上肢・肩甲帯", left:"前鋸筋", right:"肩甲骨外転・上方回旋・胸郭へ押し付ける", hint:"僧帽筋上部と共通するのは上方回旋。" },
+      { id:"mu02", course:"u", cat:"上肢・肩甲帯", left:"菱形筋", right:"肩甲骨挙上・内転・下方回旋（下制しない）", hint:"大菱形筋は内側上方へ引く。" },
+      { id:"mu03", course:"u", cat:"上肢・肩甲帯", left:"小胸筋", right:"肩甲骨下制・外転・下方回旋", hint:"鎖骨下筋・僧帽筋下部も下制。" },
+      { id:"mu04", course:"u", cat:"上肢・肩甲帯", left:"棘下筋・小円筋", right:"肩甲上腕関節の外旋", hint:"肩甲下筋・大円筋・広背筋・大胸筋は内旋。" },
+      { id:"mu05", course:"u", cat:"上肢・肩甲帯", left:"肩甲下筋・大円筋", right:"肩甲上腕関節の内旋（広背・大胸も）", hint:"肩甲下筋は水平屈曲にも作用。" },
+      { id:"mu06", course:"u", cat:"上肢・肩甲帯", left:"肩甲上腕リズム", right:"上腕外転：肩甲骨上方回旋＝2：1", hint:"150°→上腕100°、90°→肩甲骨30°。" },
+      { id:"mu07", course:"u", cat:"上肢・肩甲帯", left:"腕橈骨筋", right:"肘屈曲＋前腕回内・回外の両方に作用", hint:"回内位→回外、回外位→回内！" },
+      { id:"mu08", course:"u", cat:"上肢・肩甲帯", left:"上腕筋", right:"純粋に肘関節屈曲のみに作用", hint:"前腕の回内外には関与しない。" },
+      { id:"mu09", course:"u", cat:"上肢・肩甲帯", left:"上腕二頭筋", right:"肘屈曲・前腕回外・肩屈曲", hint:"強力な回外筋（長頭＝外転、短頭＝内転）。" },
+      { id:"mu10", course:"u", cat:"上肢・肩甲帯", left:"橈側手根屈筋", right:"手関節掌屈・橈屈＋前腕回内", hint:"前腕回内の補助筋として頻出！" },
+      { id:"mu11", course:"u", cat:"上肢・肩甲帯", left:"虫様筋・骨間筋", right:"MP関節屈曲＋PIP・DIP伸展（内在筋プラス）", hint:"手指の内在筋プラス肢位を作る。" },
+      { id:"mu12", course:"u", cat:"上肢・肩甲帯", left:"第1背側骨間筋", right:"示指MP外転（横つまみで強く働く）", hint:"母指対立には短母指外転筋も関与。" },
+
+      // 🦵 下肢・足部（12ペア）
+      { id:"ml01", course:"l", cat:"下肢・足部", left:"小殿筋", right:"股関節外転・内旋（中殿筋も）", hint:"股関節内旋の代表筋！" },
+      { id:"ml02", course:"l", cat:"下肢・足部", left:"大殿筋・深層外旋6筋", right:"股関節外旋（梨状筋・大腿方形筋など）", hint:"大殿筋は伸展・外旋。" },
+      { id:"ml03", course:"l", cat:"下肢・足部", left:"縫工筋", right:"股屈曲・外転・外旋＋膝屈曲・内旋", hint:"鵞足（縫工・薄・半腱）の1つ。" },
+      { id:"ml04", course:"l", cat:"下肢・足部", left:"半腱様筋・半膜様筋", right:"股伸展・内転・内旋＋膝屈曲・内旋", hint:"内側ハムストリングスは膝内旋！" },
+      { id:"ml05", course:"l", cat:"下肢・足部", left:"大腿二頭筋", right:"股伸展・外旋＋膝屈曲・外旋", hint:"外側ハムストリングスは膝外旋！" },
+      { id:"ml06", course:"l", cat:"下肢・足部", left:"大腿筋膜張筋", right:"股屈曲・外転・内旋＋膝伸展・外旋", hint:"伸張肢位＝股伸展・内転・外旋！" },
+      { id:"ml07", course:"l", cat:"下肢・足部", left:"腓腹筋・足底筋", right:"膝関節屈曲＋足関節底屈の両方に作用", hint:"ヒラメ筋は単関節筋（足底屈のみ）。" },
+      { id:"ml08", course:"l", cat:"下肢・足部", left:"後脛骨筋", right:"足底屈・内がえし・内側縦/横アーチ維持", hint:"低下すると扁平足になりやすい。" },
+      { id:"ml09", course:"l", cat:"下肢・足部", left:"長腓骨筋", right:"足底屈・外がえし・横/外側縦アーチ維持", hint:"第1中足骨底・内側楔状骨に停止。" },
+      { id:"ml10", course:"l", cat:"下肢・足部", left:"前脛骨筋・長母趾伸筋", right:"足背屈＋足の内がえし", hint:"長趾伸筋は外がえしなので注意！" },
+      { id:"ml11", course:"l", cat:"下肢・足部", left:"膝屈曲の最終域感", right:"軟部組織性（大腿後面と下腿後面の接触）", hint:"伸展制限はACL・側副靱帯・斜膝窩靱帯。" },
+      { id:"ml12", course:"l", cat:"下肢・足部", left:"股関節の靱帯緊張", right:"伸展で腸骨/恥骨/坐骨大腿靱帯・内転で大腿骨頭靱帯", hint:"腸骨大腿靱帯は外旋も制限。" },
+
+      // 🧍 体幹・呼吸・頭頸部（12ペア）
+      { id:"mt01", course:"t", cat:"体幹・呼吸・頭頸", left:"外腹斜筋（片側）", right:"体幹の反対側回旋・同側側屈", hint:"両側収縮では体幹屈曲。" },
+      { id:"mt02", course:"t", cat:"体幹・呼吸・頭頸", left:"内腹斜筋（片側）", right:"体幹の同側回旋・同側側屈", hint:"右回旋＝右内腹斜筋＋左外腹斜筋。" },
+      { id:"mt03", course:"t", cat:"体幹・呼吸・頭頸", left:"腰方形筋", right:"体幹側屈（回旋には作用しない！）", hint:"第42回・47回・59回で頻出ひっかけ。" },
+      { id:"mt04", course:"t", cat:"体幹・呼吸・頭頸", left:"胸鎖乳突筋", right:"頭頸部の反対側回旋・屈曲と伸展の両方", hint:"努力吸気補助筋でもある！" },
+      { id:"mt05", course:"t", cat:"体幹・呼吸・頭頸", left:"頭板状筋・頸板状筋", right:"頭頸部の伸展・同側回旋", hint:"多裂筋は反対側回旋。" },
+      { id:"mt06", course:"t", cat:"体幹・呼吸・頭頸", left:"前縦靱帯", right:"脊柱の伸展を制限（屈曲は制限しない）", hint:"後縦・黄色・棘上・棘間靱帯は屈曲制限。" },
+      { id:"mt07", course:"t", cat:"体幹・呼吸・頭頸", left:"努力吸気補助筋", right:"胸鎖乳突筋・斜角筋・大小胸筋・内肋間筋前部", hint:"横隔膜・外肋間筋は安静吸気。" },
+      { id:"mt08", course:"t", cat:"体幹・呼吸・頭頸", left:"努力呼気筋", right:"腹直筋・内外腹斜筋・腹横筋・胸横筋・肋下筋", hint:"内肋間筋横後部も努力呼気。" },
+      { id:"mt09", course:"t", cat:"体幹・呼吸・頭頸", left:"外側翼突筋", right:"下顎の前突・開口（咀嚼筋で唯一）", hint:"咬筋・側頭筋・内側翼突筋は閉口（挙上）。" },
+      { id:"mt10", course:"t", cat:"体幹・呼吸・頭頸", left:"舌骨下筋群（甲状舌骨筋）", right:"舌骨下降（舌骨上筋群は舌骨挙上・開口）", hint:"顎二腹筋・顎舌骨筋等は舌骨上筋群。" },
+      { id:"mt11", course:"t", cat:"体幹・呼吸・頭頸", left:"頬筋・口輪筋", right:"口裂の閉鎖・頬壁を歯列に押し付ける", hint:"大頬骨筋は口角を外上方へ引く。" },
+      { id:"mt12", course:"t", cat:"体幹・呼吸・頭頸", left:"遠心性収縮の代表", right:"懸垂下降(上腕二頭/広背)・着座(大腿四頭)・しゃがみ(ヒラメ)", hint:"重力に抗して筋が伸びながらブレーキ！" }
+    ];
+
+    const SORT_A = [
+      { id:"sa01", k:"rot",  cat:"体幹・頸部回旋", text:"外腹斜筋（片側収縮）", ans:"right", hint:"外腹斜筋は『反対側（対側）回旋』！" },
+      { id:"sa02", k:"rot",  cat:"体幹・頸部回旋", text:"内腹斜筋（片側収縮）", ans:"left",  hint:"内腹斜筋は『同側回旋』！" },
+      { id:"sa03", k:"rot",  cat:"体幹・頸部回旋", text:"胸鎖乳突筋（片側収縮）", ans:"right", hint:"胸鎖乳突筋は『反対側（対側）回旋』！" },
+      { id:"sa04", k:"rot",  cat:"体幹・頸部回旋", text:"頭板状筋（片側収縮）", ans:"left",  hint:"板状筋群は『同側回旋』！" },
+      { id:"sa05", k:"rot",  cat:"体幹・頸部回旋", text:"多裂筋（片側収縮）", ans:"right", hint:"多裂筋は『反対側（対側）回旋』！" },
+      { id:"sa06", k:"inex", cat:"肩・股・膝の内外旋", text:"小円筋・棘下筋（肩関節）", ans:"right", hint:"棘下筋・小円筋は肩『外旋』！" },
+      { id:"sa07", k:"inex", cat:"肩・股・膝の内外旋", text:"肩甲下筋・大円筋・広背筋（肩関節）", ans:"left",  hint:"肩甲下筋・大円筋・広背筋は肩『内旋』！" },
+      { id:"sa08", k:"inex", cat:"肩・股・膝の内外旋", text:"小殿筋（股関節）", ans:"left",  hint:"小殿筋は股『内旋』！" },
+      { id:"sa09", k:"inex", cat:"肩・股・膝の内外旋", text:"大殿筋・梨状筋・縫工筋（股関節）", ans:"right", hint:"大殿筋・深層外旋6筋・縫工筋は股『外旋』！" },
+      { id:"sa10", k:"inex", cat:"肩・股・膝の内外旋", text:"大腿二頭筋・大腿筋膜張筋（膝屈曲位）", ans:"right", hint:"大腿二頭筋・大腿筋膜張筋は膝『外旋』！" },
+      { id:"sa11", k:"inex", cat:"肩・股・膝の内外旋", text:"半腱様筋・縫工筋・膝窩筋（膝屈曲位）", ans:"left",  hint:"鵞足・半膜・膝窩筋は膝『内旋』！" },
+      { id:"sa12", k:"foot", cat:"足部の内外がえし", text:"後脛骨筋・前脛骨筋", ans:"left",  hint:"脛骨筋は『内がえし』！" },
+      { id:"sa13", k:"foot", cat:"足部の内外がえし", text:"長母趾伸筋", ans:"left",  hint:"長母趾伸筋は『内がえし』！" },
+      { id:"sa14", k:"foot", cat:"足部の内外がえし", text:"長腓骨筋・短腓骨筋", ans:"right", hint:"腓骨筋群は『外がえし』！" },
+      { id:"sa15", k:"foot", cat:"足部の内外がえし", text:"第3腓骨筋・長趾伸筋", ans:"right", hint:"第3腓骨筋と長趾伸筋は『外がえし』！" },
+      { id:"sa16", k:"foot", cat:"足部の内外がえし", text:"長趾屈筋・長母趾屈筋", ans:"left",  hint:"足趾の屈筋群は『内がえし』！" }
+    ];
+
+    const SORT_B = [
+      { id:"sb01", cat:"呼吸筋", text:"横隔膜", ans:"left", hint:"安静吸気の主動作筋！" },
+      { id:"sb02", cat:"呼吸筋", text:"外肋間筋", ans:"left", hint:"肋骨を引き上げる吸気筋！" },
+      { id:"sb03", cat:"呼吸筋", text:"胸鎖乳突筋", ans:"left", hint:"努力吸気の補助筋！" },
+      { id:"sb04", cat:"呼吸筋", text:"前・中・後斜角筋", ans:"left", hint:"上位肋骨を引き上げる努力吸気筋！" },
+      { id:"sb05", cat:"呼吸筋", text:"大胸筋・小胸筋", ans:"left", hint:"胸郭を引き上げる努力吸気筋！" },
+      { id:"sb06", cat:"呼吸筋", text:"内肋間筋『前部』", ans:"left", hint:"内肋間筋の前部は吸気、横後部は呼気！" },
+      { id:"sb07", cat:"呼吸筋", text:"僧帽筋・肩甲挙筋", ans:"left", hint:"努力吸気の補助筋！" },
+      { id:"sb08", cat:"呼吸筋", text:"腹直筋", ans:"right", hint:"腹圧を高める努力呼気筋！" },
+      { id:"sb09", cat:"呼吸筋", text:"腹横筋", ans:"right", hint:"努力呼気筋！" },
+      { id:"sb10", cat:"呼吸筋", text:"外腹斜筋・内腹斜筋", ans:"right", hint:"胸郭を引き下げる努力呼気筋！" },
+      { id:"sb11", cat:"呼吸筋", text:"胸横筋", ans:"right", hint:"努力呼気時の補助筋（第43回・54回出題）！" },
+      { id:"sb12", cat:"呼吸筋", text:"肋下筋", ans:"right", hint:"努力呼気筋（第57回・60回出題）！" },
+      { id:"sb13", cat:"呼吸筋", text:"内肋間筋『横・後部』", ans:"right", hint:"内肋間筋の横・後部は努力呼気！" },
+      { id:"sb14", cat:"呼吸筋", text:"下後鋸筋", ans:"right", hint:"下位肋骨を引き下げる努力呼気筋！" }
+    ];
+
+    const SORT_C = [
+      { id:"sc01", cat:"収縮様式", text:"懸垂で体をゆっくり下ろすときの『上腕二頭筋』", ans:"right", hint:"重力に抗して伸びながらブレーキ＝遠心性収縮！" },
+      { id:"sc02", cat:"収縮様式", text:"懸垂で体をゆっくり下ろすときの『広背筋』", ans:"right", hint:"肩屈曲方向へ伸びながらブレーキ＝遠心性収縮！" },
+      { id:"sc03", cat:"収縮様式", text:"立位から椅子にゆっくり座るときの『大腿四頭筋』", ans:"right", hint:"膝屈曲方向へ伸びながらブレーキ＝遠心性収縮！" },
+      { id:"sc04", cat:"収縮様式", text:"しゃがみ込むときの『ヒラメ筋』", ans:"right", hint:"足背屈方向へ伸びながらブレーキ＝遠心性収縮！" },
+      { id:"sc05", cat:"収縮様式", text:"頭上の手をゆっくり下ろすときの『三角筋前部』", ans:"right", hint:"肩伸展方向へ伸びながらブレーキ＝遠心性収縮！" },
+      { id:"sc06", cat:"収縮様式", text:"踵接地直後の『前脛骨筋』", ans:"right", hint:"足底屈を制動する遠心性収縮！" },
+      { id:"sc07", cat:"収縮様式", text:"懸垂で体を引き上げるときの『上腕二頭筋』", ans:"left", hint:"筋が短くなりながら重力に抗する＝求心性収縮！" },
+      { id:"sc08", cat:"収縮様式", text:"椅子から立ち上がるときの『大腿四頭筋』", ans:"left", hint:"膝を伸ばす＝求心性収縮！" },
+      { id:"sc09", cat:"収縮様式", text:"腕立て伏せで肘を伸ばすときの『上腕三頭筋』", ans:"left", hint:"体を押し上げる＝求心性収縮！" },
+      { id:"sc10", cat:"収縮様式", text:"頭上に手を挙げるときの『三角筋前部』", ans:"left", hint:"腕を挙げる＝求心性収縮！" },
+      { id:"sc11", cat:"収縮様式", text:"つま先立ちをするときの『ヒラメ筋』", ans:"left", hint:"踵を上げる＝求心性収縮！" },
+      { id:"sc12", cat:"収縮様式", text:"ペットボトルを口元へ運ぶときの『上腕二頭筋』", ans:"left", hint:"肘を曲げる＝求心性収縮！" }
+    ];
+
+    const GROUP_TOPICS = [
+      { q: "「肩甲骨の上方回旋筋」と「下方回旋筋」を30秒で言い分け、なぜ上肢外転150°のときに肩甲上腕関節が100°になるのか説明しよう！", a: "<strong>上方回旋</strong>＝前鋸筋・僧帽筋（上部・下部）、<strong>下方回旋</strong>＝菱形筋・小胸筋・肩甲挙筋。肩甲上腕リズムは2：1なので、150°×2/3＝<strong>100°</strong>が肩甲上腕関節、残り50°が肩甲骨の上方回旋です。" },
+      { q: "「体幹を右に回旋させるときに働く左右の腹斜筋」と「頭頸部を右に回旋させるときに働く胸鎖乳突筋・頭板状筋」をセットで説明しよう！", a: "体幹右回旋＝<strong>右内腹斜筋（同側）＋左外腹斜筋（対側）</strong>。頭頸部右回旋＝<strong>右頭板状筋（同側）＋左胸鎖乳突筋（対側）</strong>です。" },
+      { q: "「大腿筋膜張筋を最も伸張するストレッチ肢位」と「懸垂下降時に広背筋が遠心性収縮する理由」を説明しよう！", a: "大腿筋膜張筋の作用は「股屈曲・外転・内旋」なので、伸張肢位はその真逆の<strong>「股伸展・内転・外旋」</strong>です。懸垂下降時は重力で肩が屈曲方向へ引かれるため、肩伸展筋である広背筋が伸びながらブレーキ（遠心性収縮）をかけます。" }
+    ];
+
+    /* =========================================================================
+       3. 国家試験 過去問データ（全131問完全収録）
+       形式: [番号, カテゴリ(u/l/t/r), 実施回, 問題文, [選択肢1..5], [正解], 解説, anyCorrect?, fig?]
+       ========================================================================= */
+    const K_RAW = [
+      [1,"t","第42回 午後 40","咀嚼筋はどれか。",["頬筋","口輪筋","上唇挙筋","大頬骨筋","内側翼突筋"],[5],"咀嚼筋は咬筋・側頭筋・外側翼突筋・内側翼突筋の4筋。"],
+      [2,"u","第42回 午後 41","正しい組合せはどれか。2つ選べ。",["棘上筋―肩関節外転","三角筋中部―肩関節内転","小円筋―肩関節内旋","肩甲下筋―肩関節水平屈曲","広背筋―肩関節外旋"],[1,4],"棘上筋は肩外転、肩甲下筋は内旋・水平屈曲に作用する。三角筋中部＝外転、小円筋＝外旋、広背筋＝内旋。"],
+      [3,"u","第42回 午後 42","肘関節屈曲に作用するのはどれか。2つ選べ。",["烏口腕筋","腕橈骨筋","尺側手根屈筋","深指屈筋","方形回内筋"],[2,3],"腕橈骨筋と尺側手根屈筋（上腕骨内側上顆起始）は肘屈曲に作用する。"],
+      [4,"l","第42回 午後 43","筋と作用との組合せで正しいのはどれか。2つ選べ。",["小殿筋―股関節外旋","大腿筋膜張筋―股関節屈曲","恥骨筋―股関節内転","大腿直筋―股関節伸展","縫工筋―股関節内旋"],[2,3],"大腿筋膜張筋は股屈曲・外転・内旋、恥骨筋は股内転・屈曲。小殿筋＝内旋、大腿直筋＝屈曲、縫工筋＝外旋。"],
+      [5,"t","第42回 午後 44","体幹の運動で誤っている組合せはどれか。",["腹直筋―屈曲","最長筋―伸展","外腹斜筋―回旋","内腹斜筋―回旋","腰方形筋―回旋"],[5],"腰方形筋の主な作用は体幹の側屈であり、回旋には作用しない。"],
+      [6,"r","第42回 午後 45","呼吸運動で誤っている組合せはどれか。",["安静吸気―横隔膜","安静呼気―外肋間筋","努力吸気―胸鎖乳突筋","努力吸気―僧帽筋","努力呼気―外腹斜筋"],[2],"外肋間筋は吸気筋であり、安静呼気は筋弛緩（受動的）で行われる。"],
+      [7,"r","第43回 午後 38","骨格筋について正しいのはどれか。",["白筋にはタイプⅠ線維が多い","タイプⅠ線維はグリコーゲンを多く含む","姿勢保持筋はタイプⅠ線維が多い","タイプⅡ線維にはミトコンドリアが多い","タイプⅡ線維は収縮速度が遅い"],[3],"姿勢保持筋は持久力に優れるタイプⅠ線維（赤筋・遅筋・ミトコンドリア豊富）が多い。"],
+      [8,"t","第43回 午後 40","表情筋とその働きの組合せで正しいのはどれか。",["眼輪筋―眼裂を開ける","鼻根筋―眉の間に縦のヒダをつくる","鼻筋横部―鼻孔を拡大する","大頬骨筋―口角を外上方に引き上げる","小頬骨筋―上唇と鼻翼を引き下げる"],[4],"大頬骨筋は口角を外上方に引き上げる。眼輪筋＝閉じる、鼻根筋＝横のヒダ、鼻筋横部＝鼻孔を狭める。"],
+      [9,"u","第43回 午後 41","肩甲骨を下制しないのはどれか。",["僧帽筋下部","菱形筋","小胸筋","広背筋","大胸筋"],[2],"菱形筋は肩甲骨の挙上・内転・下方回旋に作用し、下制しない。"],
+      [10,"u","第43回 午後 42","手指の運動の組合せで正しいのはどれか。2つ選べ。",["深指屈筋―手指DIP関節の屈曲","虫様筋―手指MP関節の内転","骨間筋―手指DIP関節の伸展","母指内転筋―母指MP関節の内転","母指対立筋―母指MP関節の屈曲"],[1,3],"深指屈筋はDIP屈曲、骨間筋・虫様筋はMP屈曲とPIP・DIP伸展に作用する。"],
+      [11,"l","第43回 午後 43","膝関節屈曲位における各筋の下腿への作用で正しいのはどれか。2つ選べ。",["大腿二頭筋は内旋に働く","薄筋は外旋に働く","半腱様筋は内旋に働く","縫工筋は内旋に働く","大腿筋膜張筋は内旋に働く"],[3,4],"膝内旋は半腱様筋・半膜様筋・縫工筋・薄筋・膝窩筋。大腿二頭筋・大腿筋膜張筋は外旋。"],
+      [12,"t","第43回 午後 44","脊柱の屈曲を制限しない靱帯はどれか。",["項靱帯","後縦靱帯","前縦靱帯","黄色靱帯","棘間靱帯"],[3],"前縦靱帯は椎体前面にあり伸展を制限する（屈曲は制限しない）。"],
+      [13,"r","第43回 午後 45","努力吸気時に働く筋で誤っているのはどれか。",["胸横筋","斜角筋","小胸筋","肩甲挙筋","内肋間筋前部"],[1],"胸横筋は努力呼気時の補助筋である。"],
+      [14,"t","第44回 午後 38","筋と運動との組合せで正しいのはどれか。",["内側翼突筋―下顎骨を前上方に動かす","大頬骨筋―上唇を引き上げる","咬筋―下顎骨を引き下げる","皺眉筋―眉を引き上げる","笑筋―口角を上方に引き上げる"],[1],"内側翼突筋は下顎骨を前上方へ挙上する。咬筋＝挙上、笑筋＝外方へ引く。"],
+      [15,"u","第44回 午後 39","肘関節屈曲位で前腕最大回内位から回外位に働く筋はどれか。2つ選べ。",["肘筋","長掌筋","上腕筋","腕橈骨筋","上腕二頭筋"],[4,5],"腕橈骨筋（回内位からの回外）と上腕二頭筋が前腕回外に働く。"],
+      [16,"u","第44回 午後 40","手の運動について正しいのはどれか。2つ選べ。",["短母指外転筋は母指の対立に関与する","虫様筋は母指の内転に関与する","第一背側骨間筋は横つまみに関与しない","指伸筋はMP関節を伸展する","掌側骨間筋はPIP関節を屈曲する"],[1,4],"短母指外転筋は母指対立に関与し、指伸筋はMP関節を伸展する。第1背側骨間筋は横つまみに関与。"],
+      [17,"l","第44回 午後 42","膝関節30°屈曲位の状態から完全に伸展するまでに生じるのはどれか。2つ選べ。",["下腿の外旋","膝窩筋の収縮","膝蓋骨の下方移動","前十字靱帯の緊張","内側側副靱帯の弛緩"],[1,4],"完全伸展に伴い下腿外旋（終末強制回旋）とACL・側副靱帯の緊張が生じる。"],
+      [18,"t","第44回 午後 43","脊柱の屈曲に関与する筋で正しいのはどれか。2つ選べ。",["腹直筋","上後鋸筋","外腹斜筋","腰方形筋","脊柱起立筋"],[1,3],"腹直筋と外腹斜筋（両側収縮）は脊柱の屈曲に作用する。"],
+      [19,"r","第44回 午後 44","筋と呼吸運動の組合せで正しいのはどれか。2つ選べ。",["胸鎖乳突筋―安静吸気","前斜角筋―安静呼気","内肋間筋横部―努力吸気","腹直筋―努力呼気","腹横筋―努力呼気"],[4,5],"腹直筋・腹横筋は努力呼気筋。胸鎖乳突筋・前斜角筋は努力吸気、内肋間筋横部は努力呼気。"],
+      [20,"t","第45回 午前 70","口裂を閉鎖するのはどれか。2つ選べ。",["頬筋","広頸筋","口輪筋","顎二腹筋","顎舌骨筋"],[1,3],"頬筋と口輪筋が口裂の閉鎖に関与する。顎二腹筋・顎舌骨筋は開口。"],
+      [21,"u","第45回 午前 71","肘関節で正しいのはどれか。",["腕橈関節は球関節である","腕尺関節には関節円板がある","肘角は小児よりも成人で大きい","腕尺関節は回内・回外運動を行う","橈骨輪状靱帯は橈骨に付着している"],[1],"腕橈関節は形態的に球関節。肘角は小児・女性(15°)＞成人男性(10°)、輪状靱帯は尺骨に付着。"],
+      [22,"l","第45回 午前 72","膝関節で正しいのはどれか。",["外側側副靱帯は屈曲位で緊張する","最終伸展時に脛骨の外旋が起こる","外側半月は外側側副靱帯と結合する","大腿骨軸と脛骨軸とは軽度内反している","後十字靱帯は大腿骨の顆間窩後方に付着する"],[2],"完全伸展直前に脛骨の外旋（終末強制回旋）が起こる。外側半月はLCLと非結合。"],
+      [23,"r","第45回 午前 73","呼気の補助筋で図中の矢印の方向へ胸郭を引き下げるのはどれか。",["腹直筋","大腰筋","腰方形筋","内腹斜筋","外腹斜筋"],[4],"鼠径靱帯・腸骨稜から前上方へ扇状に走行し第10〜12肋骨へ付く『内腹斜筋』。",null,"f23"],
+      [24,"u","第45回 午後 70","肩関節の運動と主動筋との組合せで正しいのはどれか。",["屈曲―大円筋","伸展―小円筋","外転―棘上筋","内旋―棘下筋","外旋―肩甲下筋"],[3],"棘上筋は肩外転の主動筋。大円筋＝伸展・内転・内旋、小円筋・棘下筋＝外旋、肩甲下筋＝内旋。"],
+      [25,"u","第45回 午後 71","手で正しいのはどれか。",["MP関節は1度の運動自由度をもつ","MP関節屈曲の主動筋は浅指屈筋である","PIP関節屈曲の主動筋は深指屈筋である","母指のCM関節は2度の運動自由度をもつ","手関節を背屈すると手指の伸展がしやすくなる"],[4],"母指CM関節は2軸性（自由度2）の鞍関節。MP屈曲＝虫様筋・骨間筋、PIP屈曲＝浅指屈筋。"],
+      [26,"t","第45回 午後 72","片側の収縮時に頭頸部または体幹を反対側へ回旋させるのはどれか。2つ選べ。",["内腹斜筋","外腹斜筋","板状筋群","胸鎖乳突筋","後頭下筋群"],[2,4],"外腹斜筋と胸鎖乳突筋は片側収縮で反対側へ回旋させる。内腹斜筋・板状筋は同側回旋。"],
+      [27,"l","第46回 午前 70","正しいのはどれか。",["凹足では主に横アーチが高くなる","足の縦アーチは外側が内側よりも高い","距腿関節は底屈位で遊びが小さくなる","足根中足関節では主にすべり運動が生じる","横足根関節は距舟関節と距骨下関節とからなる"],[4],"足根中足（リスフラン）関節は主にすべり運動。横足根関節＝距舟＋踵立方。"],
+      [28,"u","第46回 午前 71","筋と基本肢位からの肩関節運動の組合せで正しいのはどれか。2つ選べ。",["棘上筋―外転","大円筋―屈曲","小円筋―内旋","広背筋―伸展","烏口腕筋―伸展"],[1,4],"棘上筋＝外転、広背筋＝伸展・内転・内旋。大円筋＝伸展、小円筋＝外旋、烏口腕筋＝屈曲。"],
+      [29,"l","第46回 午前 72","膝関節屈曲位における筋と下腿への作用との組合せで正しいのはどれか。",["縫工筋―外旋","半腱様筋―内旋","膝窩筋―外旋","大腿二頭筋―内旋","大腿筋膜張筋―内旋"],[2],"半腱様筋・縫工筋・膝窩筋は膝内旋。大腿二頭筋・大腿筋膜張筋は膝外旋。"],
+      [30,"r","第46回 午前 73","呼気時に働く筋はどれか。",["横隔膜","大胸筋","後斜角筋","外腹斜筋","胸鎖乳突筋"],[4],"外腹斜筋は努力呼気筋。他4筋はいずれも吸気筋。"],
+      [31,"u","第46回 午後 71","肘関節屈曲に作用するのはどれか。2つ選べ。",["肘筋","上腕筋","回外筋","腕橈骨筋","上腕三頭筋"],[2,4],"上腕筋と腕橈骨筋が肘屈曲に作用する。肘筋・上腕三頭筋は伸展。"],
+      [32,"l","第46回 午後 72","正しいのはどれか。2つ選べ。",["腸骨大腿靱帯は股関節外旋を制限する","坐骨大腿靱帯は股関節屈曲を制限する","小殿筋の収縮は股関節外旋を制限する","半膜様筋の収縮は膝関節内旋を制限する","大腿二頭筋の収縮は膝関節屈曲を制限する"],[1,3],"腸骨大腿靱帯は伸展・外旋を制限。小殿筋は股内旋筋のため収縮は外旋を制限する。"],
+      [33,"u","第47回 午前 70","前腕の回内と回外の両方に働くのはどれか。",["上腕二頭筋","上腕筋","腕橈骨筋","肘筋","長母指外転筋"],[3],"腕橈骨筋は前腕回外位では回内に、回内位では回外に働く。"],
+      [34,"l","第47回 午前 71","膝関節について正しいのはどれか。",["屈曲角度が増すと、ころがり運動が多くなる","内側側副靱帯は屈曲位での外旋運動を制限する","屈曲位から伸展すると、完全伸展する直前で下腿は内旋する","関節運動による内側半月板の移動量は外側半月板よりも大きい","前十字靱帯の主な作用は、脛骨と大腿骨の間の左右剪断力を制限することである"],[2],"MCLは屈曲で弛緩するものの、外旋運動の制限に働く。"],
+      [35,"t","第47回 午前 72","筋と体幹の運動の組合せで誤っているのはどれか。",["最長筋―伸展","腹直筋―屈曲","腰方形筋―回旋","外腹斜筋―回旋","内腹斜筋―回旋"],[3],"腰方形筋は側屈（両側で伸展/屈曲補助）であり回旋には作用しない。"],
+      [36,"u","第47回 午後 69","肩甲骨の運動と筋の組合せで正しいのはどれか。2つ選べ。",["挙上―小胸筋","下制―大菱形筋","上方回旋―前鋸筋","下方回旋―僧帽筋下部線維","内転―僧帽筋中部線維"],[3,5],"上方回旋＝前鋸筋、内転＝僧帽筋中部線維。僧帽筋下部は下制・上方回旋。"],
+      [37,"l","第47回 午後 70","股関節について正しいのはどれか。",["関節窩には骨頭の1/3が入る","臼蓋角は成人の方が小児よりも大きい","運動範囲は内転の方が外転よりも大きい","大腿骨頭靱帯は内転時に緊張する","恥骨筋の収縮は外旋を制限する"],[4],"大腿骨頭靱帯は股関節内転時のみ緊張する。関節窩には骨頭の2/3が入る。"],
+      [38,"l","第47回 午後 71","足部の関節について正しいのはどれか。",["中足間関節は縦アーチを形成する","横足根関節は横アーチを形成する","足根中足関節では回内外が起こる","距骨下関節では内返しが起こる","距腿関節は背屈位で関節の遊びが大きくなる"],[4],"距骨下関節で内がえし・外がえしが起こる。距腿関節は底屈位で遊びが大きくなる。"],
+      [39,"r","第47回 午後 72","努力性呼気時に働く筋はどれか。",["腹横筋","僧帽筋","大胸筋","小胸筋","胸鎖乳突筋"],[1],"腹横筋は努力呼気筋。他4筋は努力吸気筋。"],
+      [40,"u","第48回 午前 70","肩関節の運動で正しいのはどれか。2つ選べ。",["大胸筋胸肋部は内転に作用する","三角筋前部は外旋に作用する","棘上筋は内転に作用する","大円筋は外旋に作用する","小円筋は外旋に作用する"],[1,5],"大胸筋胸肋部は内転・前方挙上、小円筋は外旋に作用する。"],
+      [41,"l","第48回 午前 72","足部の運動で正しいのはどれか。",["外がえしには長母指伸筋が関与する","後脛骨筋は立位で横アーチの維持に働く","距腿関節では足関節背屈位で内外転が可能である","内がえしの運動は第2趾の長軸を中心として生じる","踵腓靱帯は距骨下関節における外がえしを制限する"],[2],"後脛骨筋はアーチ維持に働く。長母趾伸筋は内がえし、踵腓靱帯は内がえしを制限。"],
+      [42,"u","第48回 午後 70","母指CM関節の屈曲に作用しない筋はどれか。",["短母指外転筋","短母指屈筋","母指内転筋","母指対立筋","掌側骨間筋"],[5],"掌側骨間筋は第2・4・5指のMP屈曲・内転、IP伸展に作用し、母指CM関節には作用しない。"],
+      [43,"l","第48回 午後 71","股関節の内旋運動に関与する筋はどれか。2つ選べ。",["小殿筋","大殿筋","縫工筋","半膜様筋","大腿二頭筋"],[1,4],"小殿筋と半膜様筋（補助）が股内旋に関与。大殿筋・縫工筋・大腿二頭筋は外旋。"],
+      [44,"u","第48回 午後 74","肩甲骨の下制に働かないのはどれか。",["広背筋","小胸筋","鎖骨下筋","大菱形筋","僧帽筋下部"],[4],"大菱形筋は肩甲骨を内側上方へ引く（挙上・内転・下方回旋）。"],
+      [45,"u","第49回 午前 70","肩甲上腕関節の外旋筋はどれか。",["大胸筋","肩甲下筋","大円筋","小円筋","広背筋"],[4],"小円筋（および棘下筋・三角筋後部）が外旋筋。他4筋はすべて内旋筋。"],
+      [46,"u","第49回 午前 71","指尖つまみに比べ横つまみでより働く筋はどれか。",["短掌筋","虫様筋","短母指伸筋","短母指外転筋","第1背側骨間筋"],[5],"第1背側骨間筋は第2指のMP外転に作用し、横つまみ（側方つまみ）で強く働く。"],
+      [47,"l","第49回 午前 72","筋と股関節の運動の組合せで正しいのはどれか。",["縫工筋―外旋","小殿筋―内転","梨状筋―内旋","大殿筋―屈曲","大腿方形筋―屈曲"],[1],"縫工筋は股屈曲・外転・外旋。小殿筋＝外転・内旋、梨状筋・大腿方形筋＝外旋、大殿筋＝伸展・外旋。"],
+      [48,"u","第49回 午後 70","上肢の関節について誤っているのはどれか。",["腕橈関節は球関節である","上橈尺関節は車軸関節である","肘の生理的内反の角度を運搬角という","肘頭は肘屈曲位でHuter三角を構成する","腕尺関節は上橈尺関節と同一の関節包内にある"],[3],"運搬角（肘角）は生理的内反ではなく『生理的外反』の角度。"],
+      [49,"l","第49回 午後 71","足について正しいのはどれか。",["距腿関節の運動軸は膝軸に対して内捻5～15°である","舟状骨は外側縦アーチを構成している","背屈運動により果間距離は拡大する","Lisfranc関節では内外旋が生じる","Boehler角は40～50°である"],[3],"距骨滑車は前方が約5mm広いため、背屈運動により果間距離が拡大する。"],
+      [50,"t","第49回 午後 72","筋と体幹の運動の組合せで正しいのはどれか。",["外腹斜筋―同側への回旋","最長筋―伸展","腹横筋―側屈","腹直筋―伸展","腰方形筋―屈曲"],[2],"最長筋は体幹伸展。外腹斜筋＝反対側回旋、腹直筋＝屈曲、腰方形筋＝側屈。"],
+      [51,"r","第49回 午後 73","正常歩行の全歩行周期に渡って筋活動がみられるのはどれか。",["下腿三頭筋","大腿四頭筋","ハムストリングス","中殿筋","脊柱起立筋"],[5],"体幹の安定性を保つ脊柱起立筋は、正常歩行の全歩行周期に渡って活動がみられる。"],
+      [52,"u","第50回 午前 70","基本肢位からの肩関節の運動で正しいのはどれか。",["広背筋は屈曲に作用する","棘上筋は内転に作用する","大円筋は外旋に作用する","肩甲下筋は内旋に作用する","棘下筋は水平屈曲に作用する"],[4],"肩甲下筋は肩内旋・水平屈曲に作用する。棘下筋は外旋・水平伸展。"],
+      [53,"u","第50回 午前 71","前腕の回内に働く筋はどれか。",["深指屈筋","示指伸筋","尺側手根屈筋","橈側手根屈筋","長橈側手根伸筋"],[4],"橈側手根屈筋は手関節掌屈・橈屈に加え、前腕回内にも働く。"],
+      [54,"l","第50回 午前 72","基本肢位からの股関節の運動とそれに作用する筋の組合せで正しいのはどれか。2つ選べ。",["外旋―大殿筋","伸展―腸腰筋","内転―中殿筋","屈曲―大腿二頭筋","屈曲―大腿筋膜張筋"],[1,5],"大殿筋＝外旋・伸展、大腿筋膜張筋＝屈曲・外転・内旋。"],
+      [55,"l","第50回 午前 73","足部の運動で正しいのはどれか。2つ選べ。",["第三腓骨筋は内がえしに作用する","長母指伸筋は外がえしに作用する","長腓骨筋は横アーチの維持に作用する","長指屈筋は内側縦アーチの維持に作用する","後脛骨筋は外側縦アーチの維持に作用する"],[3,4],"長腓骨筋は横アーチ・外側縦アーチ、長趾屈筋・後脛骨筋は内側縦アーチの維持に働く。"],
+      [56,"r","第50回 午後 69","筋と呼吸運動の組合せで正しいのはどれか。",["横隔膜―吸気","腹直筋―吸気","大胸筋―呼気","内肋間筋―吸気","胸鎖乳突筋―呼気"],[1],"横隔膜は吸気の主動作筋。腹直筋＝呼気、大胸筋・胸鎖乳突筋＝吸気。"],
+      [57,"u","第50回 午後 71","肩甲骨の上方回旋に働く筋はどれか。",["前鋸筋","小胸筋","広背筋","大菱形筋","肩甲挙筋"],[1],"前鋸筋（と僧帽筋上・下部）が肩甲骨の上方回旋に働く。"],
+      [58,"l","第50回 午後 72","基本肢位からの股関節の運動について正しいのはどれか。",["屈曲時に腸脛靱帯は緊張する","伸展時に坐骨大腿靱帯は緊張する","外転時に大腿骨頭靱帯は緊張する","内旋時に恥骨大腿靱帯は緊張する","屈曲時に腸骨大腿靱帯は緊張する"],[2],"坐骨・腸骨・恥骨大腿靱帯はいずれも股伸展時に緊張する。大腿骨頭靱帯は内転時緊張。"],
+      [59,"u","第51回 午前 70","肩関節の外旋筋はどれか。",["肩甲下筋","広背筋","三角筋前部","小円筋","大胸筋"],[4],"小円筋が外旋筋。他4筋はすべて内旋筋。"],
+      [60,"u","第51回 午前 71","手について正しいのはどれか。",["側副靱帯はMP関節屈曲で緊張する","母指のCM関節は3度の自由度をもつ","手のアーチ構造は横アーチのみからなる","手掌の皮膚は手背の皮膚に比べ伸展性に富む","鉤形握りは母指と他の指の対立運動により可能となる"],[1],"MP関節の側副靱帯は屈曲位で緊張する。母指CM関節は自由度2、鉤形握りは母指非関与。"],
+      [61,"l","第51回 午前 72","足部縦アーチの保持に関与する筋・靱帯で正しいのはどれか。",["虫様筋","後脛骨筋","前距腓靱帯","短母指伸筋","浅横中足靱帯"],[2],"後脛骨筋は内側縦アーチ保持の代表的な筋である。"],
+      [62,"t","第51回 午前 73","顔面の筋の作用で正しいのはどれか。",["頬筋は頬壁を歯列に押し付ける","大頬骨筋は下唇を下制する","オトガイ筋は口裂を閉じる","口輪筋は口角を挙上する","鼻根筋は鼻孔を広げる"],[1],"頬筋は頬壁を歯列に押し付け、食物の追い出しや吹き出しに働く。"],
+      [63,"u","第51回 午後 69","肩関節外転方向で上肢を挙上するとき最も関与が少ない筋はどれか。",["棘上筋","三角筋","前鋸筋","僧帽筋","肩甲挙筋"],[5],"肩甲挙筋は肩甲骨の下方回旋に働くため、外転挙上（上方回旋）への関与が最も少ない。"],
+      [64,"l","第51回 午後 70","基本肢位からの股関節の運動とそれに作用する筋の組合せで正しいのはどれか。",["外転―薄筋","外旋―半腱様筋","屈曲―恥骨筋","内旋―大殿筋","内転―梨状筋"],[3],"恥骨筋は股屈曲・内転に作用する。薄筋＝内転、半腱様筋＝内旋、大殿筋・梨状筋＝外旋。"],
+      [65,"u","第52回 午前 70","肩甲骨の運動とそれに作用する筋の組合せで正しいのはどれか。",["挙上―小胸筋","下制―鎖骨下筋","外転―僧帽筋","内転―菱形筋","下方回旋―前鋸筋"],[4],"鎖骨下筋は下制、菱形筋は内転・挙上・下方回旋。厚労省発表により2・4とも正解。",[2,4]],
+      [66,"u","第52回 午前 71","前腕回外に作用する筋はどれか。",["長掌筋","小指伸筋","上腕二頭筋","長母指屈筋","橈側手根屈筋"],[3],"上腕二頭筋は肘屈曲と強力な前腕回外に作用する。"],
+      [67,"l","第52回 午前 72","股関節の運動とそれに作用する筋の組合せで正しいのはどれか。",["屈曲―梨状筋","伸展―大腰筋","内転―薄筋","内旋―上双子筋","外旋―半腱様筋"],[3],"薄筋は股内転（および膝屈曲・内旋）に作用する。上双子筋は深層外旋6筋。"],
+      [68,"u","第52回 午後 70","肩関節の運動とそれに作用する筋の組合せで正しいのはどれか。",["屈曲―棘上筋","伸展―大円筋","外転―棘下筋","外旋―肩甲下筋","内旋―小円筋"],[2],"大円筋は肩伸展・内転・内旋に作用する。"],
+      [69,"u","第52回 午後 71","手指の運動とそれに作用する筋の組合せで誤っているのはどれか。",["母指MP関節伸展―短母指伸筋","小指MP関節屈曲―短小指屈筋","環指MP関節外転―背側骨間筋","小指MP関節内転―掌側骨間筋","中指MP関節伸展―虫様筋"],[5],"虫様筋はMP関節『屈曲』・IP関節『伸展』に作用する。"],
+      [70,"l","第52回 午後 72","膝関節半月板について正しいのはどれか。",["外縁は内縁より薄い","外側半月板は外側側副靱帯に付着しない","大腿骨と膝蓋骨の適合性を高める","内側半月板は外側半月板より小さい","膝関節伸展時には後方に移動する"],[2],"外側半月板はLCLに付着しないため、内側半月板より可動性が大きい。"],
+      [71,"l","第52回 午後 73","足部の内がえしに作用する筋はどれか。2つ選べ。",["後脛骨筋","前脛骨筋","第3腓骨筋","短腓骨筋","長指伸筋"],[1,2],"後脛骨筋・前脛骨筋は内がえし。第3/短腓骨筋・長趾伸筋は外がえし。"],
+      [72,"t","第53回 午前 70","頸椎の伸展に作用する筋はどれか。",["頸長筋","頭長筋","頸板状筋","後斜角筋","前頭直筋"],[3],"頸板状筋・頭板状筋は頸椎伸展に作用する。他4筋は屈曲。"],
+      [73,"u","第53回 午前 71","肩甲骨の下方回旋に作用する筋はどれか。",["前鋸筋","小胸筋","小円筋","棘下筋","鎖骨下筋"],[2],"小胸筋・菱形筋・肩甲挙筋が肩甲骨の下方回旋に作用する。"],
+      [74,"l","第53回 午前 72","正常な膝関節を屈曲したときの最終域感で正しいのはどれか。",["虚性","筋性","骨性","靱帯性","軟部組織性"],[5],"大腿後面と下腿後面が接触するため『軟部組織性』の最終域感となる。"],
+      [75,"t","第53回 午後 70","咀嚼筋はどれか。2つ選べ。",["咬筋","側頭筋","口輪筋","小頬骨筋","オトガイ筋"],[1,2],"咀嚼筋は咬筋・側頭筋・外側翼突筋・内側翼突筋（三叉神経第3枝支配）。"],
+      [76,"u","第53回 午後 71","肩関節外転90度での水平屈曲に作用する筋はどれか。",["広背筋","大円筋","棘下筋","烏口腕筋","肩甲挙筋"],[4],"水平屈曲（水平内転）に作用するのは烏口腕筋・三角筋前部・大胸筋・肩甲下筋。"],
+      [77,"l","第53回 午後 72","下腿中央の横断面を図に示す。矢印の筋の作用で正しいのはどれか。2つ選べ。",["膝関節の屈曲","足の底屈","足の内がえし","母指の屈曲","第2～5指の屈曲"],[2,3],"矢印は下腿骨間膜のすぐ後方に位置する『後脛骨筋』（足底屈・内がえし）。",null,"f77"],
+      [78,"r","第53回 午後 73","安静時の呼吸運動で正しいのはどれか。",["呼気時に腹圧は上昇する。","吸気時に横隔膜は下降する。","呼気時に外肋間筋は収縮する。","吸気時に気道抵抗は上昇する。","胸郭下部は前後方向の動きが左右方向より大きい。"],[2],"吸気時に横隔膜は収縮して下降する。胸郭下部は左右方向が大きい（バケツの取っ手運動）。"],
+      [79,"u","第54回 午前 70","肩甲骨を胸郭に押し付ける作用のある筋はどれか。",["大胸筋","広背筋","前鋸筋","鎖骨下筋","肩甲挙筋"],[3],"前鋸筋は肩甲骨内側縁腹側面に付き、肩甲骨を胸郭に押し付ける（麻痺で翼状肩甲）。"],
+      [80,"l","第54回 午前 71","膝蓋骨で正しいのはどれか。",["関節面は外側面に比べて内側面で広い。","膝関節屈曲位で可動性が高くなる。","膝関節伸筋の作用効率を高めている。","膝関節の屈曲に伴い上方に引かれる。","膝関節の伸展に伴い接触面は上方に移動する。"],[3],"膝蓋骨は滑車作用により大腿四頭筋のモーメントアームを広げ作用効率を高める。"],
+      [81,"l","第54回 午前 72","膝関節の運動で正しいのはどれか。",["側副靱帯は屈曲時に緊張する。","関節包の後面は前面に比べて伸縮性が高い。","半月板の内外縁とも遊離して可動性に関与する。","大腿骨の脛骨上の転がり運動は、屈曲最終域までみられる。","大腿骨の脛骨上の転がり運動は外側顆部の方が内側顆部より大きい。"],[5],"外側顆の方が短く距離を補うため、転がり運動の要素は外側顆部の方が大きい。"],
+      [82,"r","第54回 午前 74","努力性呼気時に働く筋はどれか。2つ選べ。",["腹直筋","横隔膜","外肋間筋","内肋間筋","胸鎖乳突筋"],[1,4],"腹直筋と内肋間筋（横後部）が努力呼気時に働く。"],
+      [83,"t","第54回 午後 70","眼球運動を行う筋はどれか。",["外側翼突筋","眼輪筋","頬筋","前頭筋","内側直筋"],[5],"外眼筋6筋（上・下・内側・外側直筋、上・下斜筋）が眼球運動を行う。"],
+      [84,"u","第54回 午後 71","肩関節外転90°の時の肩甲骨上方回旋角度で正しいのはどれか。",["15°","30°","45°","60°","75°"],[2],"肩甲上腕リズム2：1より、90°×1/3＝30°。"],
+      [85,"l","第54回 午後 72","右膝の内側面を図に示す。矢印の筋の作用で正しいのはどれか。2つ選べ。",["股伸展","股内転","股外旋","膝伸展","膝屈曲"],[3,5],"矢印は鵞足の最前方を走る『縫工筋』（股屈曲・外転・外旋、膝屈曲・内旋）。",null,"f85"],
+      [86,"u","第55回 午前 69","肩甲上腕関節の運動とそれに作用する筋の組合せで正しいのはどれか。",["屈曲 － 棘下筋","伸展 － 棘上筋","内転 － 広背筋","外転 － 上腕三頭筋","内旋 － 烏口腕筋"],[3],"広背筋は肩伸展・内転・内旋に作用する。"],
+      [87,"u","第55回 午前 70","手の内在筋プラス肢位の組合せで正しいのはどれか。",["MP関節屈曲 － PIP関節伸展 － DIP関節屈曲","MP関節伸展 － PIP関節屈曲 － DIP関節屈曲","MP関節屈曲 － PIP関節伸展 － DIP関節伸展","MP関節伸展 － PIP関節屈曲 － DIP関節伸展","MP関節屈曲 － PIP関節屈曲 － DIP関節伸展"],[3],"内在筋プラス肢位＝MP屈曲＋PIP伸展＋DIP伸展（虫様筋・骨間筋の作用）。"],
+      [88,"l","第55回 午前 71","膝関節屈曲に作用する筋はどれか。",["外閉鎖筋","大内転筋","恥骨筋","長内転筋","薄筋"],[5],"薄筋は股内転と膝屈曲・内旋に作用する二関節筋。"],
+      [89,"u","第55回 午後 70","前腕回内の作用をもつのはどれか。2つ選べ。",["上腕筋","腕橈骨筋","上腕二頭筋","上腕三頭筋","橈側手根屈筋"],[2,5],"腕橈骨筋と橈側手根屈筋は前腕回内の作用をもつ。"],
+      [90,"l","第55回 午後 71","筋と足への作用との組合せで正しいのはどれか。2つ選べ。",["足の長母指伸筋 － 背屈","後脛骨筋 － 内がえし","前脛骨筋 － 外がえし","第三腓骨筋 － 底屈","長腓骨筋 － 背屈"],[1,2],"長母趾伸筋＝背屈・内がえし、後脛骨筋＝底屈・内がえし。"],
+      [91,"l","第55回 午後 72","股関節伸展、内転、内旋および膝関節屈曲に作用する筋はどれか。",["大腿筋膜張筋","大腿二頭筋","中間広筋","半腱様筋","縫工筋"],[4],"半腱様筋は股伸展・内転・内旋と膝屈曲・内旋に作用する。"],
+      [92,"r","第55回 午後 73","努力吸気時に働く筋はどれか。",["腹横筋","腹直筋","外腹斜筋","内腹斜筋","胸鎖乳突筋"],[5],"胸鎖乳突筋は努力吸気筋。他4筋はすべて努力呼気筋（腹筋群）。"],
+      [93,"t","第56回 午前 71","嚥下反射時に活動する筋の中で舌骨下降作用があるのはどれか。",["顎舌骨筋","顎二腹筋","茎突舌骨筋","甲状舌骨筋","オトガイ舌骨筋"],[4],"甲状舌骨筋は舌骨下筋群（舌骨下降）。他4筋は舌骨上筋群（舌骨挙上）。"],
+      [94,"u","第56回 午前 73","上肢の筋と作用の組合せで正しいのはどれか。",["上腕二頭筋 ー 肩関節外旋","上腕三頭筋 ー 肩関節内旋","腕橈骨筋 ー 前腕回内","円回内筋 ー 肘関節伸展","上腕筋 ー 前腕回外"],[3],"腕橈骨筋は肘屈曲と前腕回内・回外の両方に働く。"],
+      [95,"u","第56回 午後 70","肩関節外転150°の時の肩甲上腕関節外転角度で正しいのはどれか。",["40°","60°","80°","100°","120°"],[4],"肩甲上腕リズム2：1より、150°×2/3＝100°。"],
+      [96,"l","第56回 午後 71","右下腿の外側面を図に示す。矢印の筋の作用で正しいのはどれか。2つ選べ。",["足の底屈","足の背屈","足の内がえし","足の外がえし","第2～5指伸展"],[1,4],"矢印は腓骨頭から外果後方へ走行する『長腓骨筋』（足底屈・外がえし）。",null,"f96"],
+      [97,"l","第56回 午後 72","筋と股関節への作用との組合せで正しいのはどれか。2つ選べ。",["腸腰筋 ー 外旋","小殿筋 ー 内転","梨状筋 ー 外転","大腿方形筋 ー 屈曲","恥骨筋 ー 伸展"],[1,3],"腸腰筋は屈曲・外旋、梨状筋は外旋・外転に作用する。"],
+      [98,"t","第56回 午後 73","脊椎の回旋運動について正しいのはどれか。",["上位頸椎に比べ下位頸椎で可動域が大きい。","腰椎に比べ胸椎で可動域が小さい。","胸鎖乳突筋は同側回旋に働く。","頭板状筋は同側回旋に働く。","中斜角筋は対側回旋に働く。"],[4],"頭板状筋は同側回旋に働く。胸鎖乳突筋は対側回旋、上位頸椎(C1-2)が回旋最大。"],
+      [99,"l","第57回 午前 70","右下肢の運動の様子を図に示す。関与する主な筋はどれか。",["膝窩筋","大腿二頭筋","薄筋","半腱様筋","縫工筋"],[2],"図は膝屈曲位での『下腿外旋』を示しており、関与する主な筋は『大腿二頭筋』。",null,"f99"],
+      [100,"u","第57回 午前 71","手関節橈屈に作用する筋はどれか。",["長掌筋","短母指屈筋","長母指屈筋","短母指外転筋","長母指外転筋"],[5],"長母指外転筋・長母指屈筋とも手関節橈屈に作用（厚労省複数正解：3または5）。",[3,5]],
+      [101,"l","第57回 午前 72","膝関節屈曲運動の制限に関与するのはどれか。",["斜膝窩靱帯の緊張","前十字靱帯の緊張","大腿後面と下腿後面の接触","大腿骨の転がり運動の出現","内側側副靱帯の緊張"],[3],"膝屈曲の制限因子は大腿後面と下腿後面の接触および膝伸筋の緊張。"],
+      [102,"r","第57回 午前 73","遠心性収縮が生じるのはどれか。2つ選べ。",["頭上に手を挙げるときの三角筋前部線維","懸垂で体を下ろすときの上腕二頭筋","腕立て伏せで肘を伸ばすときの上腕三頭筋","椅子から立ち上がるときの大腿四頭筋","しゃがみ込むときのヒラメ筋"],[2,5],"懸垂下降時の上腕二頭筋としゃがみ込むときのヒラメ筋が遠心性収縮。"],
+      [103,"r","第57回 午後 69","強制吸気時に働くのはどれか。2つ選べ。",["横隔膜","腹直筋","肋下筋","外肋間筋","内腹斜筋"],[1,4],"横隔膜と外肋間筋は吸気筋。腹直筋・肋下筋・内腹斜筋は強制呼気筋。"],
+      [104,"t","第57回 午後 70","筋と作用の組合せで正しいのはどれか。2つ選べ。",["頬筋 － 頬をふくらませる。","咬筋 － 下顎を引き下げる。","前頭筋 － 眉を持ち上げる。","側頭筋 － 下顎を持ち上げる。","内側翼突筋 － 唇をすぼめる。"],[3,4],"前頭筋は眉を持ち上げ、側頭筋は下顎を持ち上げる（閉口）。"],
+      [105,"u","第57回 午後 71","肩甲骨の上方回旋に作用する筋はどれか。",["広背筋","前鋸筋","菱形筋","肩甲下筋","肩甲挙筋"],[2],"前鋸筋（と僧帽筋上・下部）が上方回旋に作用する。"],
+      [106,"l","第57回 午後 72","膝関節屈曲と足関節底屈の両方に作用する筋はどれか。2つ選べ。",["足の長指屈筋","後脛骨筋","膝窩筋","足底筋","腓腹筋"],[4,5],"大腿骨から起始し踵骨に付く『足底筋』と『腓腹筋』が二関節筋として両方に作用。"],
+      [107,"l","第58回 午前 71","右下肢の筋を伸張している様子を図に示す。最も伸張される筋はどれか。",["薄筋","中間広筋","半膜様筋","大腿方形筋","大腿筋膜張筋"],[5],"股関節伸展・内転・外旋の肢位であり、逆作用（屈曲・外転・内旋）をもつ『大腿筋膜張筋』が最も伸張される。",null,"f107"],
+      [108,"u","第58回 午前 72","手指の筋と作用の組合せで正しいのはどれか。",["掌側骨間筋 － MP関節伸展","浅指屈筋 － DIP関節屈曲","短母指伸筋 － IP関節伸展","虫様筋 － MP関節屈曲","背側骨間筋 － PIP関節屈曲"],[4],"虫様筋はMP関節屈曲・IP関節伸展に作用する。"],
+      [109,"r","第58回 午前 73","鉄棒に肩関節屈曲90°、肘関節屈曲90°の肢位で懸垂している状態からゆっくりと体を下降させているとき、遠心性収縮をする筋はどれか。",["棘上筋","広背筋","烏口腕筋","三角筋前部","大胸筋鎖骨部"],[2],"重力で肩が屈曲方向へ引かれるため、肩伸展作用をもつ『広背筋』が遠心性収縮する。"],
+      [110,"l","第58回 午後 69","筋と作用の組合せで正しいのはどれか。2つ選べ。",["足の長指伸筋 － 足内がえし","後脛骨筋 － 足外がえし","短腓骨筋 － 足底屈","薄筋 － 膝屈曲","縫工筋 － 膝伸展"],[3,4],"短腓骨筋＝足底屈・外がえし、薄筋＝膝屈曲・内旋・股内転。"],
+      [111,"u","第58回 午後 70","肩甲骨外転・上方回旋を伴い肩関節屈曲位保持に作用するのはどれか。",["棘下筋","広背筋","小円筋","前鋸筋","菱形筋"],[4],"肩甲骨外転・上方回旋の主動作筋は前鋸筋。"],
+      [112,"u","第58回 午後 71","肘関節屈曲のみに作用するのはどれか。",["肘筋","上腕筋","烏口腕筋","腕橈骨筋","上腕二頭筋"],[2],"上腕筋は純粋に肘関節屈曲のみに作用する単関節筋。"],
+      [113,"r","第58回 午後 72","安静呼吸における吸気時で正しいのはどれか。",["横隔膜は上昇する。","外肋間筋は弛緩する。","胸腔内は陽圧になる。","腹横筋が主に収縮する。","上部胸郭は前上方へ拡張する。"],[5],"吸気時に上部胸郭は前上方へ拡張する（ポンプハンドル理論）。"],
+      [114,"t","第59回 午前 70","筋と下顎の運動の組合せで正しいのはどれか。",["咬筋 － 下制","顎二腹筋 － 挙上","外側翼突筋 － 前突","内側翼突筋 － 後退","オトガイ舌筋 － 側方移動"],[3],"外側翼突筋は両側収縮で下顎骨を前突・開口させる。"],
+      [115,"u","第59回 午前 71","手の運動で正しいのはどれか。",["橈骨手根関節の運動軸は2つである。","PIP関節の側副靱帯は伸展位で弛緩する。","手関節背屈には長母指外転筋が作用する。","手関節橈屈の可動域は前腕回外位より回内位で大きい。","対立運動における横アーチの変化には第2CM関節が関与する。"],[1],"橈骨手根関節は楕円関節であり運動軸は2つ。PIP側副靱帯は伸展位で緊張。"],
+      [116,"l","第59回 午前 72","足関節で正しいのはどれか。",["距腿関節は2度の運動自由度をもつ。","後脛骨筋は外がえしの共同筋である。","ヒラメ筋は足部内がえしに作用する。","足根中足関節の主な運動は滑りである。","立方骨は内側縦アーチを構成する骨の一つである。"],[4],"ヒラメ筋は内がえしにも作用し、足根中足関節の主運動は滑り（厚労省複数正解：3または4）。",[3,4]],
+      [117,"t","第59回 午前 73","片側の筋収縮と体幹運動の組合せで正しいのはどれか。",["外腹斜筋 － 同側への側屈","脊柱起立筋 － 対側への側屈","内腹斜筋 － 対側への回旋","腹直筋 － 対側への回旋","腰方形筋 － 同側への回旋"],[1],"外腹斜筋の片側収縮は『同側への側屈・反対側への回旋』に作用する。"],
+      [118,"u","第59回 午後 70","肩甲上腕関節の内旋作用をもつのはどれか。",["棘下筋","広背筋","小円筋","三角筋後部線維","上腕二頭筋長頭"],[2],"広背筋は肩内旋・内転・伸展に作用する。棘下筋・小円筋・三角筋後部は外旋。"],
+      [119,"l","第59回 午後 71","膝関節で正しいのはどれか。",["膝関節は顆状関節である。","内側半月はO字状の形状である。","外側側副靱帯は屈曲時に緊張する。","前十字靱帯は脛骨の後方への逸脱を防いでいる。","完全伸展位に近づくと脛骨は大腿に対し外旋する。"],[5],"膝は形態的に顆状関節であり、完全伸展直前に脛骨が外旋する（厚労省複数正解：1または5）。",[1,5]],
+      [120,"t","第60回 午前 71","頭頸部の屈曲と伸展の両方に作用する筋はどれか。",["前斜角筋","前頭直筋","頭板状筋","胸鎖乳突筋","脊柱起立筋"],[4],"胸鎖乳突筋は上位頸椎を伸展、下位頸椎を屈曲させるため両方に作用する。"],
+      [121,"u","第60回 午後 69","肩甲骨の筋と運動の組合せで正しいのはどれか。",["僧帽筋上部線維 － 外転","僧帽筋下部線維 － 上方回旋","菱形筋 － 下制","前鋸筋 － 下方回旋","小胸筋 － 挙上"],[2],"僧帽筋下部線維は下制と上方回旋に作用する。"],
+      [122,"l","第60回 午後 70","膝関節で正しいのはどれか。",["関節面は内側顆より外側顆が広い。","前十字靱帯は屈曲運動の制限となる。","屈曲位から伸展すると下腿は内旋する。","大腿骨と脛骨の長軸は一直線上にある。","屈曲の最終可動域に近づくにつれ滑り運動となる。"],[5],"膝屈曲初期は転がり運動だが、最終可動域に近づくにつれ滑り運動となる。"],
+      [123,"t","第60回 午後 71","体幹の伸展運動を図に示す。伸展を制動する靱帯はどれか。",["棘上靱帯","棘間靱帯","前縦靱帯","後縦靱帯","横突間靱帯"],[3],"体幹の伸展（後屈）を制動するのは椎体前面の『前縦靱帯』。",null,"f123"],
+      [124,"r","第60回 午後 72","努力性呼気時に働く筋で誤っているのはどれか。",["腹直筋","肋下筋","外肋間筋","内腹斜筋","内肋間筋後部"],[3],"外肋間筋は吸気筋であり努力呼気時には働かない。"],
+      [125,"u","第60回 午後 73","上肢の筋と運動の組合せで正しいのはどれか。",["烏口腕筋 － 肩伸展","上腕二頭筋 － 前腕回外","上腕筋 － 肘伸展","腕橈骨筋 － 肘伸展","長橈側手根伸筋 － 前腕回内"],[2],"上腕二頭筋は前腕回外・肘屈曲に作用する。"],
+      [126,"u","第61回 午前 70","運動軸が1つの関節はどれか。2つ選べ。",["腕尺関節","母指IP関節","示指MP関節","肩甲上腕関節","橈骨手根関節"],[1,2],"腕尺関節（らせん）と母指IP関節（蝶番）が1軸性関節。"],
+      [127,"t","第61回 午前 72","体幹の回旋運動を図に示す。この運動に作用するのはどれか。",["右多裂筋","左腰方形筋","右外腹斜筋","右内腹斜筋","左脊柱起立筋"],[4],"図は体幹の『右回旋』であり、同側回旋に作用する『右内腹斜筋』が正解。",null,"f127"],
+      [128,"l","第61回 午前 74","膝関節で正しいのはどれか。",["内側半月板は内側側副靱帯と結合している。","屈曲角度が増すと徐々に転がり運動が増える。","大腿筋膜張筋は膝屈曲位で膝伸展に作用する。","内側側副靱帯の幅は外側側副靱帯に比べ細い。","膝関節内旋に作用する筋は大腿二頭筋である。"],[1],"内側半月板はMCLおよび関節包と結合している。"],
+      [129,"u","第61回 午後 70","肩甲骨に対する前鋸筋と僧帽筋上部線維の作用で共通するのはどれか。",["下制","挙上","内転","下方回旋","上方回旋"],[5],"前鋸筋と僧帽筋上部線維に共通する作用は『上方回旋』である。"],
+      [130,"l","第61回 午後 72","足部外がえしに作用するのはどれか。",["後脛骨筋","長指屈筋","長腓骨筋","長母指屈筋","ヒラメ筋"],[3],"長腓骨筋は足底屈と足部外がえしに作用する。他4筋は内がえし。"],
+      [131,"r","第61回 午後 73","遠心性収縮が生じるのはどれか。2つ選べ。",["頭上の手を下ろすときの三角筋前部線維","懸垂で体を上げるときの上腕二頭筋","腕立て伏せで肘を伸ばすときの上腕三頭筋","立位から椅子に座るときの大腿四頭筋","つま先立ちするときのヒラメ筋"],[1,4],"頭上の手を下ろす三角筋前部と着座時の大腿四頭筋が遠心性収縮。"]
+    ];
+
+    const KOKUSHI_DATA = K_RAW.map(r => ({
+      id: "Q" + r[0], num: r[0], cat: r[1], meta: r[2], question: r[3],
+      choices: r[4], answers: r[5], point: r[6], anyCorrect: r[7] || null, fig: r[8] || null
+    }));
+
+    /* =========================================================================
+       4. ストレージ・効果音・ユーティリティ
+       ========================================================================= */
+    const STORAGE_KEY = "ot_limb_trunk_v1";
+    const KOKUSHI_KEY = "ot_kokushi_limb_trunk";
+    const RANK_WEIGHT = { S: 3, A: 2, B: 1 };
+
+    let soundOn = true;
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const tone = (freq, dur, wave, vol, delay = 0) => {
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = wave; osc.frequency.setValueAtTime(freq, now + delay);
+          gain.gain.setValueAtTime(vol, now + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now + delay); osc.stop(now + delay + dur);
+        };
+        if (type === "tap") tone(540, 0.05, "sine", 0.06);
+        else if (type === "ok") { tone(660, 0.09, "sine", 0.12, 0); tone(990, 0.14, "sine", 0.12, 0.06); }
+        else if (type === "ng") { tone(210, 0.15, "sawtooth", 0.1, 0); tone(160, 0.2, "sawtooth", 0.1, 0.09); }
+        else if (type === "clear") { tone(523, 0.11, "sine", 0.12, 0); tone(659, 0.11, "sine", 0.12, 0.09); tone(784, 0.11, "sine", 0.12, 0.18); tone(1046, 0.34, "sine", 0.14, 0.27); }
+      } catch (e) {}
+    }
+
+    function loadStorage() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return {
+          records: (raw.records && typeof raw.records === "object") ? raw.records : {},
+          weakMatchIds: Array.isArray(raw.weakMatchIds) ? raw.weakMatchIds : [],
+          weakSortAIds: Array.isArray(raw.weakSortAIds) ? raw.weakSortAIds : [],
+          weakSortBIds: Array.isArray(raw.weakSortBIds) ? raw.weakSortBIds : [],
+          weakSortCIds: Array.isArray(raw.weakSortCIds) ? raw.weakSortCIds : []
+        };
+      } catch (e) { return { records:{}, weakMatchIds:[], weakSortAIds:[], weakSortBIds:[], weakSortCIds:[] }; }
+    }
+
+    function saveStorage(d) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          records: d.records,
+          weakMatchIds: [...new Set(d.weakMatchIds)],
+          weakSortAIds: [...new Set(d.weakSortAIds)],
+          weakSortBIds: [...new Set(d.weakSortBIds)],
+          weakSortCIds: [...new Set(d.weakSortCIds)]
+        }));
+      } catch (e) {}
+    }
+
+    function saveRecord(key, sec, rank) {
+      const st = loadStorage(), prev = st.records[key];
+      let isNew = false;
+      if (!prev) { st.records[key] = { bestTime: sec, bestRank: rank }; isNew = true; }
+      else {
+        if (sec < prev.bestTime) { prev.bestTime = sec; isNew = true; }
+        if ((RANK_WEIGHT[rank] || 0) > (RANK_WEIGHT[prev.bestRank] || 0)) prev.bestRank = rank;
+      }
+      saveStorage(st);
+      return isNew;
+    }
+
+    function addWeak(field, id) { const st = loadStorage(); if (!st[field].includes(id)) { st[field].push(id); saveStorage(st); } }
+    function removeWeak(field, id) { const st = loadStorage(); st[field] = st[field].filter(x => x !== id); saveStorage(st); }
+    function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+    function calcRank(m) { return m === 0 ? "S" : (m <= 2 ? "A" : "B"); }
+    function escapeHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+
+    /* =========================================================================
+       5. 状態管理
+       ========================================================================= */
+    const MATCH_COURSES = [
+      { id:"u",   label:"💪 上肢・肩甲帯（12ペア）", sub:"前鋸筋・菱形筋・腕橈骨筋・上腕筋・内在筋プラス・横つまみ" },
+      { id:"l",   label:"🦵 下肢・足部（12ペア）", sub:"小殿筋・縫工筋・大腿二頭筋・後脛骨筋・長腓骨筋・腓腹筋" },
+      { id:"t",   label:"🧍 体幹・呼吸・頭頸部（12ペア）", sub:"内外腹斜筋・腰方形筋・胸鎖乳突筋・前縦靱帯・呼吸筋・遠心性" },
+      { id:"mix", label:"🔀 ミックス10問", sub:"全36ペアから毎回ランダムに出題" }
+    ];
+
+    const SORT_COURSES = [
+      { id:"A", label:"🔄 回旋・内外旋・内外がえし（16問）", sub:"同側 vs 対側 ／ 内旋 vs 外旋 ／ 内がえし vs 外がえし" },
+      { id:"B", label:"🫁 呼吸筋仕分け（14問）", sub:"吸気筋 vs 呼気筋をスピード判定" },
+      { id:"C", label:"🏋️ 収縮様式仕分け（12問）", sub:"求心性収縮 vs 遠心性収縮をスピード判定" }
+    ];
+
+    let activeTab = "visual";
+    let visualSub = "map";
+    let scapMode = "upRot";
+    let rotMode = "right";
+    let twistMode = "knee";
+    let respMode = "qIn";
+    let eccMode = "pull";
+
+    let selectedMatchCourse = "u";
+    let selectedSortCourse = "A";
+    let summaryFilter = "すべて";
+    let lastSession = null;
+
+    let timerInterval = null, startTime = 0, elapsedSec = 0;
+    let vqState = { questions:[], index:0, missCount:0, missedList:[], isLocked:false, hintTimer:null };
+    let matchState = { courseId:"u", isWeakMode:false, playedList:[], batches:[], batchIndex:0, currentBatch:[], selectedLeft:null, selectedRight:null, matchedInBatch:0, clearedTotal:0, missCount:0, combo:0, maxCombo:0, missedSet:new Set(), hintTimer:null };
+    let sortState = { courseId:"A", isWeakMode:false, weakField:"weakSortAIds", questions:[], index:0, missCount:0, missedList:[], isLocked:false, hintTimer:null };
+
+    function showScreen(id) { document.querySelectorAll(".screen").forEach(s => s.classList.remove("active")); document.getElementById(id).classList.add("active"); window.scrollTo({ top:0, behavior:"instant" }); }
+    function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+    function startTimer(elId) {
+      stopTimer(); startTime = performance.now(); elapsedSec = 0;
+      document.getElementById(elId).textContent = "0.0";
+      timerInterval = setInterval(() => { elapsedSec = (performance.now() - startTime) / 1000; document.getElementById(elId).textContent = elapsedSec.toFixed(1); }, 100);
+    }
+
+    /* =========================================================================
+       6. タブ①：図解レンダリング
+       ========================================================================= */
+    function renderMapView() {
+      document.querySelectorAll("[data-scap]").forEach(b => b.classList.toggle("active", b.dataset.scap === scapMode));
+      const sc = SCAP_DATA[scapMode];
+      document.getElementById("scapSvg").innerHTML = `
+        <line x1="180" y1="14" x2="180" y2="162" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round" />
+        <text x="180" y="168" text-anchor="middle" font-size="8" font-weight="800" fill="#64748b">脊柱（背面）</text>
+        <g transform="translate(${218 + sc.dx}, ${88 + sc.dy}) rotate(${sc.rot})">
+          <polygon points="-24,-34 32,-26 8,42" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.4" stroke-linejoin="round" />
+          <line x1="-22" y1="-22" x2="28" y2="-26" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round" />
+          <text x="4" y="4" text-anchor="middle" font-size="8.5" font-weight="900" fill="#1e3a8a">右肩甲骨</text>
+        </g>
+        <g transform="translate(${142 - sc.dx}, ${88 + sc.dy}) rotate(${-sc.rot})">
+          <polygon points="24,-34 -32,-26 -8,42" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" stroke-linejoin="round" opacity="0.6" />
+        </g>
+        <rect x="14" y="14" width="108" height="24" rx="8" fill="#eff6ff" stroke="#bfdbfe" />
+        <text x="68" y="30" text-anchor="middle" font-size="9.2" font-weight="900" fill="#1d4ed8">${sc.name}</text>
+      `;
+      document.getElementById("scapDetail").innerHTML = `
+        <div class="detail-head"><span class="detail-title">肩甲骨：${escapeHtml(sc.name)}</span><span class="pill-tag">作用筋</span></div>
+        <div><strong>主な作用筋：</strong>${escapeHtml(sc.muscles)}</div>
+        <div style="color:var(--primary-dark); font-weight:800;">💡 ${escapeHtml(sc.point)}</div>
+      `;
+
+      const isR = rotMode === "right";
+      document.getElementById("rotRightBtn").className = "mode-pill-btn" + (isR ? " active-teal" : "");
+      document.getElementById("rotLeftBtn").className  = "mode-pill-btn" + (!isR ? " active-teal" : "");
+      document.getElementById("rotSvg").innerHTML = `
+        <text x="180" y="18" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0f766e">前面から見た体幹（${isR ? "↻ 右回旋" : "↺ 左回旋"}）</text>
+        <rect x="118" y="32" width="124" height="118" rx="20" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8" />
+        <line x1="180" y1="32" x2="180" y2="150" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3" />
+        <!-- 患者の右側（画面左） -->
+        <path d="M 126 132 L 172 64" stroke="${isR ? "#0f766e" : "#cbd5e1"}" stroke-width="${isR ? 6 : 3}" stroke-linecap="round" />
+        <text x="64" y="88" text-anchor="middle" font-size="8.4" font-weight="900" fill="${isR ? "#0f766e" : "#64748b"}">右・内腹斜筋(同側)</text>
+        <path d="M 126 56 L 172 126" stroke="${!isR ? "#dc2626" : "#cbd5e1"}" stroke-width="${!isR ? 6 : 3}" stroke-linecap="round" />
+        <text x="64" y="120" text-anchor="middle" font-size="8.4" font-weight="900" fill="${!isR ? "#dc2626" : "#64748b"}">右・外腹斜筋(対側)</text>
+        <!-- 患者の左側（画面右） -->
+        <path d="M 234 56 L 188 126" stroke="${isR ? "#dc2626" : "#cbd5e1"}" stroke-width="${isR ? 6 : 3}" stroke-linecap="round" />
+        <text x="296" y="88" text-anchor="middle" font-size="8.4" font-weight="900" fill="${isR ? "#dc2626" : "#64748b"}">左・外腹斜筋(対側)</text>
+        <path d="M 234 132 L 188 64" stroke="${!isR ? "#0f766e" : "#cbd5e1"}" stroke-width="${!isR ? 6 : 3}" stroke-linecap="round" />
+        <text x="296" y="120" text-anchor="middle" font-size="8.4" font-weight="900" fill="${!isR ? "#0f766e" : "#64748b"}">左・内腹斜筋(同側)</text>
+        <text x="180" y="167" text-anchor="middle" font-size="8.2" font-weight="900" fill="#b45309">※ 腰方形筋は側屈のみ（回旋しない！）</text>
+      `;
+      document.getElementById("rotDetail").innerHTML = isR
+        ? `<div class="detail-head"><span class="detail-title">↻ 右回旋の黄金ペア</span><span class="pill-tag">第61回午前72出題</span></div>
+           <div><strong>体幹：</strong>右・内腹斜筋（同側）＋ 左・外腹斜筋（対側）</div>
+           <div><strong>頭頸部：</strong>右・頭板状筋（同側）＋ 左・胸鎖乳突筋（対側）</div>`
+        : `<div class="detail-head"><span class="detail-title">↺ 左回旋の黄金ペア</span><span class="pill-tag">対比で暗記</span></div>
+           <div><strong>体幹：</strong>左・内腹斜筋（同側）＋ 右・外腹斜筋（対側）</div>
+           <div><strong>頭頸部：</strong>左・頭板状筋（同側）＋ 右・胸鎖乳突筋（対側）</div>`;
+    }
+
+    function renderTwistView() {
+      document.getElementById("twKneeBtn").classList.toggle("active", twistMode === "knee");
+      document.getElementById("twFootBtn").classList.toggle("active", twistMode === "foot");
+      document.getElementById("twArmBtn").classList.toggle("active", twistMode === "arm");
+      const d = TWIST_DATA[twistMode];
+      document.getElementById("twistSvg").innerHTML = `
+        <text x="180" y="20" text-anchor="middle" font-size="10" font-weight="900" fill="#0f172a">${d.title}</text>
+        <rect x="14" y="34" width="158" height="174" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+        <text x="93" y="56" text-anchor="middle" font-size="9.5" font-weight="900" fill="#1d4ed8">${d.leftT}</text>
+        <foreignObject x="22" y="68" width="142" height="130">
+          <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11px; font-weight:800; color:#1e3a8a; line-height:1.5; text-align:center;">${escapeHtml(d.leftM)}</div>
+        </foreignObject>
+        <rect x="188" y="34" width="158" height="174" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2" />
+        <text x="267" y="56" text-anchor="middle" font-size="9.5" font-weight="900" fill="#c2410c">${d.rightT}</text>
+        <foreignObject x="196" y="68" width="142" height="130">
+          <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11px; font-weight:800; color:#9a3412; line-height:1.5; text-align:center;">${escapeHtml(d.rightM)}</div>
+        </foreignObject>
+      `;
+      document.getElementById("twistDetail").innerHTML = `
+        <div class="detail-head"><span class="detail-title">${escapeHtml(d.title)}</span></div>
+        <div style="color:var(--primary-dark); font-weight:800;">💡 ${escapeHtml(d.point)}</div>
+      `;
+    }
+
+    function renderRespView() {
+      document.querySelectorAll("[data-resp]").forEach(b => b.classList.toggle("active", b.dataset.resp === respMode));
+      const r = RESP_DATA[respMode];
+      const isIn = respMode === "qIn" || respMode === "fIn";
+      document.getElementById("respSvg").innerHTML = `
+        <text x="180" y="18" text-anchor="middle" font-size="9.8" font-weight="900" fill="${isIn ? "#1d4ed8" : "#ea580c"}">${r.name}（胸郭と横隔膜の動き）</text>
+        <rect x="${isIn ? 104 : 118}" y="30" width="${isIn ? 152 : 124}" height="106" rx="28" fill="${isIn ? "#dbeafe" : "#ffedd5"}" stroke="${isIn ? "#1d4ed8" : "#ea580c"}" stroke-width="2.2" />
+        <path d="M ${isIn ? 110 : 124} 134 Q 180 ${isIn ? 124 : 96}, ${isIn ? 250 : 236} 134" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round" />
+        <text x="180" y="152" text-anchor="middle" font-size="8.6" font-weight="900" fill="#dc2626">横隔膜：${isIn ? "収縮・下降 ↓" : "弛緩・上昇 ↑"}</text>
+        <text x="180" y="172" text-anchor="middle" font-size="8.4" font-weight="900" fill="#334155">${isIn ? "胸腔内陰圧・胸郭拡張（ポンプ＆バケツ）" : (respMode === "qEx" ? "肺の弾性収縮（受動的）" : "腹筋群＆内肋間筋横後部で胸郭引き下げ")}</text>
+      `;
+      document.getElementById("respDetail").innerHTML = `
+        <div class="detail-head"><span class="detail-title">${escapeHtml(r.name)}</span></div>
+        <div><strong>働く筋：</strong>${escapeHtml(r.muscles)}</div>
+        <div style="color:var(--primary-dark); font-weight:800;">💡 ${escapeHtml(r.desc)}</div>
+      `;
+
+      document.querySelectorAll("[data-ecc]").forEach(b => b.classList.toggle("active-gold", b.dataset.ecc === eccMode));
+      const e = ECC_DATA[eccMode];
+      document.getElementById("eccSvg").innerHTML = `
+        <text x="180" y="20" text-anchor="middle" font-size="9.5" font-weight="900" fill="#92400e">${e.name}</text>
+        <rect x="24" y="38" width="142" height="114" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+        <text x="95" y="64" text-anchor="middle" font-size="10" font-weight="900" fill="#b91c1c">⬇ 重力の方向</text>
+        <text x="95" y="96" text-anchor="middle" font-size="9" font-weight="800" fill="#7f1d1d">${eccMode==="pull"?"体を下へ引く":(eccMode==="sit"?"腰を床へ下ろす":"腕を下へ落とす")}</text>
+        <text x="95" y="128" text-anchor="middle" font-size="8.5" font-weight="900" fill="#dc2626">（筋が引き伸ばされる）</text>
+
+        <rect x="194" y="38" width="142" height="114" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+        <text x="265" y="64" text-anchor="middle" font-size="10" font-weight="900" fill="#92400e">⬆ 筋のブレーキ</text>
+        <text x="265" y="96" text-anchor="middle" font-size="9" font-weight="800" fill="#78350f">${eccMode==="pull"?"上腕二頭筋・広背筋":(eccMode==="sit"?"大腿四頭筋・ヒラメ筋":"三角筋前部線維")}</text>
+        <text x="265" y="128" text-anchor="middle" font-size="8.5" font-weight="900" fill="#b45309">＝ 遠心性収縮！</text>
+      `;
+      document.getElementById("eccDetail").innerHTML = `
+        <div class="detail-head"><span class="detail-title">${escapeHtml(e.muscles)}</span></div>
+        <div style="color:var(--gold-dark); font-weight:800;">💡 ${escapeHtml(e.desc)}</div>
+      `;
+    }
+
+    /* =========================================================================
+       7. ビジュアルタップクイズ（全10問）
+       ========================================================================= */
+    function startVQuiz() {
+      playSound("tap"); lastSession = { tab:"vquiz" };
+      if (vqState.hintTimer) clearTimeout(vqState.hintTimer);
+      vqState = { questions:shuffle(VQUIZ_DATA), index:0, missCount:0, missedList:[], isLocked:false, hintTimer:null };
+      document.getElementById("vqMiss").textContent = "0";
+      document.getElementById("vqToast").classList.remove("show", "ok-toast");
+      showScreen("vQuizScreen"); renderVQuizQ(); startTimer("vqTimer");
+    }
+
+    function renderVQuizQ(fb = null) {
+      const q = vqState.questions[vqState.index];
+      document.getElementById("vqProgress").textContent = `${vqState.index + 1} / ${vqState.questions.length}`;
+      document.getElementById("vqPrompt").textContent = q.prompt;
+      const svg = document.getElementById("vqSvg");
+      const bg = (id, def) => (fb && fb.target === id) ? "#bbf7d0" : ((fb && fb.wrong === id) ? "#fecaca" : def);
+      const st = (id, def) => (fb && fb.target === id) ? "#16a34a" : ((fb && fb.wrong === id) ? "#dc2626" : def);
+
+      if (q.type === "scap") {
+        svg.innerHTML = `
+          <g class="tap-part" data-part="upRot"><rect x="18" y="24" width="154" height="66" rx="12" fill="${bg("upRot","#eff6ff")}" stroke="${st("upRot","#1d4ed8")}" stroke-width="2" /><text x="95" y="62" text-anchor="middle" font-size="11" font-weight="900" fill="#1e3a8a">上方回旋</text></g>
+          <g class="tap-part" data-part="downRot"><rect x="188" y="24" width="154" height="66" rx="12" fill="${bg("downRot","#fff7ed")}" stroke="${st("downRot","#ea580c")}" stroke-width="2" /><text x="265" y="62" text-anchor="middle" font-size="11" font-weight="900" fill="#9a3412">下方回旋</text></g>
+          <g class="tap-part" data-part="elev"><rect x="18" y="106" width="154" height="62" rx="12" fill="${bg("elev","#f0fdfa")}" stroke="${st("elev","#0f766e")}" stroke-width="2" /><text x="95" y="142" text-anchor="middle" font-size="11" font-weight="900" fill="#115e59">挙上</text></g>
+          <g class="tap-part" data-part="depr"><rect x="188" y="106" width="154" height="62" rx="12" fill="${bg("depr","#fef3c7")}" stroke="${st("depr","#d97706")}" stroke-width="2" /><text x="265" y="142" text-anchor="middle" font-size="11" font-weight="900" fill="#92400e">下制</text></g>`;
+      } else if (q.type === "rot") {
+        svg.innerHTML = `
+          <g class="tap-part" data-part="rInt"><rect x="18" y="24" width="154" height="66" rx="12" fill="${bg("rInt","#f0fdfa")}" stroke="${st("rInt","#0f766e")}" stroke-width="2" /><text x="95" y="62" text-anchor="middle" font-size="10.5" font-weight="900" fill="#115e59">右・内腹斜筋</text></g>
+          <g class="tap-part" data-part="lExt"><rect x="188" y="24" width="154" height="66" rx="12" fill="${bg("lExt","#eff6ff")}" stroke="${st("lExt","#1d4ed8")}" stroke-width="2" /><text x="265" y="62" text-anchor="middle" font-size="10.5" font-weight="900" fill="#1e3a8a">左・外腹斜筋</text></g>
+          <g class="tap-part" data-part="rExt"><rect x="18" y="106" width="154" height="62" rx="12" fill="${bg("rExt","#fff7ed")}" stroke="${st("rExt","#ea580c")}" stroke-width="2" /><text x="95" y="142" text-anchor="middle" font-size="10.5" font-weight="900" fill="#9a3412">右・外腹斜筋</text></g>
+          <g class="tap-part" data-part="lInt"><rect x="188" y="106" width="154" height="62" rx="12" fill="${bg("lInt","#fef3c7")}" stroke="${st("lInt","#d97706")}" stroke-width="2" /><text x="265" y="142" text-anchor="middle" font-size="10.5" font-weight="900" fill="#92400e">左・内腹斜筋</text></g>`;
+      } else if (q.type === "twist") {
+        const d = TWIST_DATA[q.mode];
+        svg.innerHTML = `
+          <g class="tap-part" data-part="left"><rect x="18" y="34" width="154" height="122" rx="14" fill="${bg("left","#eff6ff")}" stroke="${st("left","#1d4ed8")}" stroke-width="2.4" /><text x="95" y="100" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e3a8a">${d.leftT}</text></g>
+          <g class="tap-part" data-part="right"><rect x="188" y="34" width="154" height="122" rx="14" fill="${bg("right","#fff7ed")}" stroke="${st("right","#ea580c")}" stroke-width="2.4" /><text x="265" y="100" text-anchor="middle" font-size="11.5" font-weight="900" fill="#9a3412">${d.rightT}</text></g>`;
+      } else {
+        svg.innerHTML = `
+          <g class="tap-part" data-part="qIn"><rect x="18" y="24" width="154" height="66" rx="12" fill="${bg("qIn","#eff6ff")}" stroke="${st("qIn","#1d4ed8")}" stroke-width="2" /><text x="95" y="62" text-anchor="middle" font-size="11" font-weight="900" fill="#1e3a8a">安静吸気</text></g>
+          <g class="tap-part" data-part="qEx"><rect x="188" y="24" width="154" height="66" rx="12" fill="${bg("qEx","#f0fdfa")}" stroke="${st("qEx","#0f766e")}" stroke-width="2" /><text x="265" y="62" text-anchor="middle" font-size="11" font-weight="900" fill="#115e59">安静呼気</text></g>
+          <g class="tap-part" data-part="fIn"><rect x="18" y="106" width="154" height="62" rx="12" fill="${bg("fIn","#dbeafe")}" stroke="${st("fIn","#2563eb")}" stroke-width="2" /><text x="95" y="142" text-anchor="middle" font-size="11" font-weight="900" fill="#1e40af">努力吸気</text></g>
+          <g class="tap-part" data-part="fEx"><rect x="188" y="106" width="154" height="62" rx="12" fill="${bg("fEx","#ffedd5")}" stroke="${st("fEx","#ea580c")}" stroke-width="2" /><text x="265" y="142" text-anchor="middle" font-size="11" font-weight="900" fill="#9a3412">努力呼気</text></g>`;
+      }
+      svg.querySelectorAll(".tap-part").forEach(el => { el.onclick = () => onTapVQuiz(el.dataset.part); });
+    }
+
+    function onTapVQuiz(partId) {
+      if (vqState.isLocked) return;
+      vqState.isLocked = true;
+      const q = vqState.questions[vqState.index], isOk = partId === q.target;
+      if (isOk) { playSound("ok"); renderVQuizQ({ target:q.target, wrong:null }); showToast("vqToast", `⭕ 正解！ ${q.hint}`, vqState, true); }
+      else {
+        playSound("ng"); vqState.missCount++; document.getElementById("vqMiss").textContent = String(vqState.missCount);
+        vqState.missedList.push(q); renderVQuizQ({ target:q.target, wrong:partId }); showToast("vqToast", `❌ 不正解… ${q.hint}`, vqState, false);
+      }
+      setTimeout(() => {
+        vqState.index++;
+        if (vqState.index >= vqState.questions.length) {
+          stopTimer(); elapsedSec = (performance.now() - startTime) / 1000; playSound("clear");
+          const rank = calcRank(vqState.missCount), isNew = saveRecord("vquiz_10", elapsedSec, rank);
+          const rate = Math.round(((vqState.questions.length - vqState.missedList.length) / vqState.questions.length) * 100);
+          renderCommonResult({
+            rank, timeSec:elapsedSec, misses:vqState.missCount, isNewRecord:isNew, thirdLabel:"正答率", thirdValue:`${rate}%`,
+            reviewTitle: vqState.missedList.length ? "今回ミスした図クイズ" : "今回の結果",
+            reviewHtml: vqState.missedList.length
+              ? vqState.missedList.map(m => `<div class="review-item"><div class="review-name">${escapeHtml(m.prompt)}</div><div style="color:var(--muted);">💡 ${escapeHtml(m.hint)}</div></div>`).join("")
+              : `<div class="perfect-box">🎉 全10問パーフェクト！</div>`
+          });
+        } else { vqState.isLocked = false; renderVQuizQ(); }
+      }, isOk ? 650 : 1200);
+    }
+
+    /* =========================================================================
+       8. マッチング（5ペアずつ）＆ 高速仕分け（3コース）
+       ========================================================================= */
+    function startMatchGame(isWeak = false) {
+      playSound("tap"); lastSession = { tab:"match", courseId:selectedMatchCourse, isWeak };
+      let pool = [];
+      if (isWeak) { const st = loadStorage(); pool = MATCH_ITEMS.filter(x => st.weakMatchIds.includes(x.id)); if (!pool.length) { renderStartScreen(); return; } }
+      else if (selectedMatchCourse === "mix") pool = shuffle(MATCH_ITEMS).slice(0, 10);
+      else pool = MATCH_ITEMS.filter(x => x.course === selectedMatchCourse);
+
+      const shuffled = shuffle(pool), batches = [];
+      for (let i = 0; i < shuffled.length; i += 5) batches.push(shuffled.slice(i, i + 5));
+      if (matchState.hintTimer) clearTimeout(matchState.hintTimer);
+      matchState = { courseId:selectedMatchCourse, isWeakMode:isWeak, playedList:pool, batches, batchIndex:0, currentBatch:[], selectedLeft:null, selectedRight:null, matchedInBatch:0, clearedTotal:0, missCount:0, combo:0, maxCombo:0, missedSet:new Set(), hintTimer:null };
+      document.getElementById("matchCombo").textContent = "0";
+      document.getElementById("matchProgressBar").style.width = "0%";
+      document.getElementById("matchHintToast").classList.remove("show");
+      showScreen("matchPlayScreen"); startTimer("matchTimer"); loadMatchBatch(0);
+    }
+
+    function loadMatchBatch(idx) {
+      matchState.batchIndex = idx; matchState.currentBatch = matchState.batches[idx];
+      matchState.matchedInBatch = 0; matchState.selectedLeft = null; matchState.selectedRight = null;
+      document.getElementById("matchRemaining").textContent = String(matchState.playedList.length - matchState.clearedTotal);
+      const lCol = document.getElementById("matchLeftCol"), rCol = document.getElementById("matchRightCol");
+      lCol.innerHTML = ""; rCol.innerHTML = "";
+      shuffle(matchState.currentBatch).forEach(it => { const c = document.createElement("div"); c.className = "match-card"; c.textContent = it.left; c.onclick = () => selectMatchCard("left", c, it); lCol.appendChild(c); });
+      shuffle(matchState.currentBatch).forEach(it => { const c = document.createElement("div"); c.className = "match-card answer-card"; c.textContent = it.right; c.onclick = () => selectMatchCard("right", c, it); rCol.appendChild(c); });
+    }
+
+    function selectMatchCard(side, el, item) {
+      if (el.classList.contains("correct")) return;
+      playSound("tap");
+      if (side === "left") { if (matchState.selectedLeft) matchState.selectedLeft.el.classList.remove("selected"); matchState.selectedLeft = { el, item }; el.classList.add("selected"); }
+      else { if (matchState.selectedRight) matchState.selectedRight.el.classList.remove("selected"); matchState.selectedRight = { el, item }; el.classList.add("selected"); }
+      if (matchState.selectedLeft && matchState.selectedRight) {
+        const l = matchState.selectedLeft, r = matchState.selectedRight;
+        matchState.selectedLeft = null; matchState.selectedRight = null;
+        if (l.item.id === r.item.id) {
+          playSound("ok"); l.el.classList.remove("selected"); r.el.classList.remove("selected"); l.el.classList.add("correct"); r.el.classList.add("correct");
+          matchState.combo++; if (matchState.combo > matchState.maxCombo) matchState.maxCombo = matchState.combo;
+          document.getElementById("matchCombo").textContent = String(matchState.combo);
+          if (matchState.isWeakMode && !matchState.missedSet.has(l.item.id)) removeWeak("weakMatchIds", l.item.id);
+          matchState.matchedInBatch++; matchState.clearedTotal++;
+          document.getElementById("matchRemaining").textContent = String(matchState.playedList.length - matchState.clearedTotal);
+          document.getElementById("matchProgressBar").style.width = `${Math.round((matchState.clearedTotal / matchState.playedList.length) * 100)}%`;
+          if (matchState.matchedInBatch === matchState.currentBatch.length) {
+            setTimeout(() => { if (matchState.batchIndex + 1 < matchState.batches.length) loadMatchBatch(matchState.batchIndex + 1); else finishMatchGame(); }, 280);
+          }
+        } else {
+          playSound("ng"); matchState.missCount++; matchState.combo = 0; document.getElementById("matchCombo").textContent = "0";
+          matchState.missedSet.add(l.item.id); addWeak("weakMatchIds", l.item.id);
+          l.el.classList.remove("selected"); r.el.classList.remove("selected"); l.el.classList.add("wrong"); r.el.classList.add("wrong");
+          setTimeout(() => { l.el.classList.remove("wrong"); r.el.classList.remove("wrong"); }, 360);
+          showToast("matchHintToast", `💡 ${l.item.left}：${l.item.hint}`, matchState, false);
+        }
+      }
+    }
+
+    function finishMatchGame() {
+      stopTimer(); elapsedSec = (performance.now() - startTime) / 1000; playSound("clear");
+      const rank = calcRank(matchState.missCount), isNew = !matchState.isWeakMode ? saveRecord(`match_${matchState.courseId}`, elapsedSec, rank) : false;
+      const missed = matchState.playedList.filter(it => matchState.missedSet.has(it.id));
+      renderCommonResult({
+        rank, timeSec:elapsedSec, misses:matchState.missCount, isNewRecord:isNew, thirdLabel:"最大連続", thirdValue:`${matchState.maxCombo}回`,
+        reviewTitle: missed.length ? "今回ミスした項目（弱点登録済み）" : "今回の結果",
+        reviewHtml: missed.length ? missed.map(it => `<div class="review-item"><div class="review-name">${escapeHtml(it.left)}</div><div><strong>正解：</strong>${escapeHtml(it.right)}</div><div style="color:var(--muted);">💡 ${escapeHtml(it.hint)}</div></div>`).join("") : `<div class="perfect-box">🎉 ミスなしパーフェクト！</div>`
+      });
+    }
+
+    function startSortGame(isWeak = false) {
+      playSound("tap"); lastSession = { tab:"sort", courseId:selectedSortCourse, isWeak };
+      const mapSrc = { A: SORT_A, B: SORT_B, C: SORT_C }, mapField = { A: "weakSortAIds", B: "weakSortBIds", C: "weakSortCIds" };
+      const src = mapSrc[selectedSortCourse], field = mapField[selectedSortCourse];
+      let pool = [...src];
+      if (isWeak) { const st = loadStorage(); pool = src.filter(q => st[field].includes(q.id)); if (!pool.length) { renderStartScreen(); return; } }
+      if (sortState.hintTimer) clearTimeout(sortState.hintTimer);
+      sortState = { courseId:selectedSortCourse, isWeakMode:isWeak, weakField:field, questions:shuffle(pool), index:0, missCount:0, missedList:[], isLocked:false, hintTimer:null };
+      document.getElementById("sortMiss").textContent = "0";
+      document.getElementById("sortHintToast").classList.remove("show", "ok-toast");
+      showScreen("sortPlayScreen"); renderSortQ(); startTimer("sortTimer");
+    }
+
+    function renderSortQ() {
+      const q = sortState.questions[sortState.index];
+      document.getElementById("sortProgress").textContent = `${sortState.index + 1} / ${sortState.questions.length}`;
+      document.getElementById("sortProgressBar").style.width = `${Math.round((sortState.index / sortState.questions.length) * 100)}%`;
+      document.getElementById("sortCatPill").textContent = q.cat;
+      document.getElementById("sortPromptText").textContent = q.text;
+      document.getElementById("sortPromptCard").classList.remove("flash-ok", "flash-ng");
+
+      let lLbl = "吸気筋", rLbl = "呼気筋";
+      if (sortState.courseId === "A") {
+        if (q.k === "rot") { lLbl = "同側回旋"; rLbl = "対側回旋"; }
+        else if (q.k === "inex") { lLbl = "内旋"; rLbl = "外旋"; }
+        else { lLbl = "内がえし"; rLbl = "外がえし"; }
+      } else if (sortState.courseId === "C") { lLbl = "求心性収縮"; rLbl = "遠心性収縮"; }
+
+      const wrap = document.getElementById("sortChoiceWrap");
+      wrap.innerHTML = `
+        <button class="choice-btn btn-left"  type="button" data-ans="left"><span class="choice-main">${lLbl}</span><span class="choice-sub">← キー</span></button>
+        <button class="choice-btn btn-right" type="button" data-ans="right"><span class="choice-main">${rLbl}</span><span class="choice-sub">→ キー</span></button>`;
+      wrap.querySelectorAll("button").forEach(b => { b.onclick = () => handleSortAnswer(b.dataset.ans); });
+    }
+
+    function handleSortAnswer(val) {
+      if (sortState.isLocked) return;
+      sortState.isLocked = true;
+      const q = sortState.questions[sortState.index], card = document.getElementById("sortPromptCard");
+      if (val === q.ans) {
+        playSound("ok"); card.classList.add("flash-ok");
+        if (sortState.isWeakMode) removeWeak(sortState.weakField, q.id);
+        showToast("sortHintToast", `⭕ 正解！ ${q.hint}`, sortState, true);
+        setTimeout(advanceSortQ, 380);
+      } else {
+        playSound("ng"); card.classList.add("flash-ng");
+        sortState.missCount++; document.getElementById("sortMiss").textContent = String(sortState.missCount);
+        sortState.missedList.push(q); addWeak(sortState.weakField, q.id);
+        showToast("sortHintToast", `❌ 不正解… ${q.hint}`, sortState, false);
+        setTimeout(advanceSortQ, 700);
+      }
+    }
+
+    function advanceSortQ() {
+      sortState.index++;
+      if (sortState.index >= sortState.questions.length) {
+        document.getElementById("sortProgressBar").style.width = "100%";
+        stopTimer(); elapsedSec = (performance.now() - startTime) / 1000; playSound("clear");
+        const rank = calcRank(sortState.missCount), isNew = !sortState.isWeakMode ? saveRecord(`sort_${sortState.courseId}`, elapsedSec, rank) : false;
+        const rate = Math.round(((sortState.questions.length - sortState.missedList.length) / sortState.questions.length) * 100);
+        renderCommonResult({
+          rank, timeSec:elapsedSec, misses:sortState.missCount, isNewRecord:isNew, thirdLabel:"正答率", thirdValue:`${rate}%`,
+          reviewTitle: sortState.missedList.length ? "今回ミスした項目（弱点登録済み）" : "今回の結果",
+          reviewHtml: sortState.missedList.length ? sortState.missedList.map(q => `<div class="review-item"><div class="review-name">${escapeHtml(q.text)}</div><div style="color:var(--muted);">💡 ${escapeHtml(q.hint)}</div></div>`).join("") : `<div class="perfect-box">🎉 ミスなしパーフェクト！</div>`
+        });
+      } else { renderSortQ(); sortState.isLocked = false; }
+    }
+
+    /* =========================================================================
+       9. トップ画面・まとめ図鑑・共通リザルト
+       ========================================================================= */
+    function renderCourseButtons(elId, courses, selId, prefix, onSel) {
+      const st = loadStorage(), el = document.getElementById(elId); el.innerHTML = "";
+      courses.forEach(c => {
+        const rec = st.records[`${prefix}_${c.id}`], btn = document.createElement("button"); btn.type = "button";
+        btn.className = "select-btn" + (selId === c.id ? " selected" : "");
+        btn.innerHTML = `<div class="select-btn-left"><span>${escapeHtml(c.label)}</span><span class="sub">${escapeHtml(c.sub)}</span></div>
+          <span class="record-pill ${rec ? "has-record" : ""}">${rec ? `<span class="mini-rank rank-${rec.bestRank}">${rec.bestRank}</span><span>${rec.bestTime.toFixed(1)}秒</span>` : "未挑戦"}</span>`;
+        btn.onclick = () => { playSound("tap"); onSel(c.id); renderStartScreen(); };
+        el.appendChild(btn);
+      });
+    }
+
+    function renderStartScreen() {
+      KokushiModule.updateEntryBadge();
+      ["visual","match","sort","summary"].forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById(`tab${cap}Btn`).classList.toggle("active", activeTab === t);
+        document.getElementById(`panel${cap}`).classList.toggle("active", activeTab === t);
+      });
+
+      const st = loadStorage();
+      document.getElementById("subMapBtn").classList.toggle("active", visualSub === "map");
+      document.getElementById("subTwistBtn").classList.toggle("active", visualSub === "twist");
+      document.getElementById("subRespBtn").classList.toggle("active", visualSub === "resp");
+      document.getElementById("subQuizBtn").classList.toggle("active", visualSub === "quiz");
+
+      document.getElementById("mapView").style.display        = visualSub === "map"   ? "flex" : "none";
+      document.getElementById("twistView").style.display      = visualSub === "twist" ? "flex" : "none";
+      document.getElementById("respView").style.display       = visualSub === "resp"  ? "flex" : "none";
+      document.getElementById("vQuizIntroView").style.display = visualSub === "quiz"  ? "flex" : "none";
+
+      if (activeTab === "visual") {
+        if (visualSub === "map") renderMapView();
+        else if (visualSub === "twist") renderTwistView();
+        else if (visualSub === "resp") renderRespView();
+        else {
+          const r = st.records["vquiz_10"];
+          document.getElementById("vQuizBestText").textContent = r ? `最高記録：ランク ${r.bestRank} ／ ${r.bestTime.toFixed(1)}秒` : "まだクリア記録がありません";
+        }
+      }
+
+      renderCourseButtons("matchCourseList", MATCH_COURSES, selectedMatchCourse, "match", id => { selectedMatchCourse = id; });
+      const wm = st.weakMatchIds.filter(id => MATCH_ITEMS.some(x => x.id === id));
+      document.getElementById("weakMatchBtn").style.display = wm.length ? "block" : "none";
+      document.getElementById("weakMatchCount").textContent = String(wm.length);
+      const mr = st.records[`match_${selectedMatchCourse}`];
+      document.getElementById("matchBestText").textContent = mr ? `最高記録：ランク ${mr.bestRank} ／ ${mr.bestTime.toFixed(1)}秒` : "まだクリア記録がありません";
+
+      renderCourseButtons("sortCourseList", SORT_COURSES, selectedSortCourse, "sort", id => { selectedSortCourse = id; });
+      const sField = { A:"weakSortAIds", B:"weakSortBIds", C:"weakSortCIds" }[selectedSortCourse];
+      const ws = st[sField] || [];
+      document.getElementById("weakSortBtn").style.display = ws.length ? "block" : "none";
+      document.getElementById("weakSortCount").textContent = String(ws.length);
+      const sr = st.records[`sort_${selectedSortCourse}`];
+      document.getElementById("sortBestText").textContent = sr ? `最高記録：ランク ${sr.bestRank} ／ ${sr.bestTime.toFixed(1)}秒` : "まだクリア記録がありません";
+
+      if (activeTab === "summary") { renderSummaryFilters(); renderCheatList(); renderSummaryTopics(); }
+    }
+
+    function renderSummaryFilters() {
+      const cats = ["すべて", "上肢・肩甲帯", "下肢・足部", "体幹・呼吸・頭頸"];
+      const el = document.getElementById("summaryFilters"); el.innerHTML = "";
+      cats.forEach(c => {
+        const b = document.createElement("button"); b.type = "button";
+        b.className = "filter-chip" + (summaryFilter === c ? " active" : ""); b.textContent = c;
+        b.onclick = () => { playSound("tap"); summaryFilter = c; renderSummaryFilters(); renderCheatList(); };
+        el.appendChild(b);
+      });
+    }
+
+    function renderCheatList() {
+      const kw = (document.getElementById("summarySearch").value || "").trim().toLowerCase();
+      const list = MATCH_ITEMS.filter(it => (summaryFilter === "すべて" || it.cat === summaryFilter) && (!kw || `${it.left} ${it.right} ${it.hint}`.toLowerCase().includes(kw)));
+      document.getElementById("summaryCountText").textContent = `${list.length}項目`;
+      document.getElementById("cheatList").innerHTML = list.length
+        ? list.map(it => `<div class="cheat-item"><div class="cheat-head"><span class="cheat-name">${escapeHtml(it.left)}</span><span class="cat-tag">${escapeHtml(it.cat)}</span></div><div>${escapeHtml(it.right)}</div><div style="color:var(--muted); font-size:0.72rem;">💡 ${escapeHtml(it.hint)}</div></div>`).join("")
+        : `<div style="text-align:center; padding:14px; color:var(--muted); font-size:0.8rem;">該当項目なし</div>`;
+    }
+
+    function renderSummaryTopics() {
+      const wrap = document.getElementById("summaryGroupTopics");
+      if (wrap.dataset.done === "1") return;
+      wrap.dataset.done = "1";
+      wrap.innerHTML = GROUP_TOPICS.map((t, i) => `<div class="group-card"><div class="group-q">お題${i+1}：${escapeHtml(t.q)}</div><button class="toggle-answer-btn" type="button" data-i="${i}">解答を見る</button><div id="gAns${i}" class="group-ans">${t.a}</div></div>`).join("");
+      wrap.querySelectorAll(".toggle-answer-btn").forEach(b => { b.onclick = () => { playSound("tap"); document.getElementById(`gAns${b.dataset.i}`).classList.toggle("open"); }; });
+    }
+
+    function showToast(id, text, st, isOk) {
+      const el = document.getElementById(id); el.textContent = text;
+      el.className = `hint-toast show${isOk ? " ok-toast" : ""}`;
+      if (st.hintTimer) clearTimeout(st.hintTimer);
+      st.hintTimer = setTimeout(() => el.classList.remove("show"), 3400);
+    }
+
+    function renderCommonResult({ rank, timeSec, misses, isNewRecord, thirdLabel, thirdValue, reviewTitle, reviewHtml }) {
+      document.getElementById("newRecordBadge").style.display = isNewRecord ? "inline-block" : "none";
+      const rEl = document.getElementById("rankBadge"); rEl.textContent = rank; rEl.className = `rank-badge ${rank}`;
+      document.getElementById("resultSub").textContent = rank === "S" ? "パーフェクト！運動学の基礎が完璧です！" : (rank === "A" ? "素晴らしい！あと少しでSランク！" : "解説を見直してリベンジしよう！");
+      document.getElementById("finalTime").textContent = `${timeSec.toFixed(1)}秒`;
+      document.getElementById("finalMiss").textContent = `${misses}回`;
+      document.getElementById("finalThirdLabel").textContent = thirdLabel;
+      document.getElementById("finalThirdValue").textContent = thirdValue;
+      document.getElementById("reviewSectionTitle").textContent = reviewTitle;
+      document.getElementById("reviewList").innerHTML = reviewHtml;
+      showScreen("resultScreen");
+    }
+
+    /* =========================================================================
+       10. 国家試験 過去問モジュール（全131問・図問題8問専用SVG・複数正解対応）
+       ========================================================================= */
+    function buildKokushiFig(fig) {
+      if (fig === "f23") return `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
+        <text x="180" y="18" text-anchor="middle" font-size="9.5" font-weight="900" fill="#334155">体幹側面図（前上方へ扇状に走行→胸郭引き下げ）</text>
+        <rect x="128" y="28" width="104" height="106" rx="18" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6" />
+        <path d="M 136 120 L 204 56 M 152 124 L 214 68 M 168 124 L 222 82" stroke="#dc2626" stroke-width="4" stroke-linecap="round" />
+        <path d="M 218 46 L 190 92" stroke="#1d4ed8" stroke-width="3.5" stroke-dasharray="4,2" />
+        <text x="278" y="72" text-anchor="middle" font-size="8.6" font-weight="900" fill="#dc2626">矢印：胸郭引き下げ</text>
+        <text x="72" y="114" text-anchor="middle" font-size="8.2" font-weight="800" fill="#475569">腸骨稜・鼠径靱帯</text>
+      </svg>`;
+      if (fig === "f77") return `<svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
+        <text x="180" y="18" text-anchor="middle" font-size="9.5" font-weight="900" fill="#334155">下腿中央横断面（上＝前方／下＝後方）</text>
+        <ellipse cx="180" cy="86" rx="88" ry="54" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8" />
+        <circle cx="154" cy="64" r="16" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" /><text x="154" y="68" text-anchor="middle" font-size="8" font-weight="900">脛骨</text>
+        <circle cx="218" cy="76" r="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" /><text x="218" y="79" text-anchor="middle" font-size="7" font-weight="900">腓</text>
+        <line x1="170" y1="68" x2="208" y2="75" stroke="#475569" stroke-width="2.2" />
+        <ellipse cx="186" cy="88" rx="18" ry="11" fill="#fecaca" stroke="#dc2626" stroke-width="2.2" />
+        <line x1="286" y1="126" x2="204" y2="94" stroke="#dc2626" stroke-width="3" />
+        <text x="304" y="132" text-anchor="middle" font-size="9" font-weight="900" fill="#dc2626">矢印の筋</text>
+      </svg>`;
+      if (fig === "f85") return `<svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
+        <text x="180" y="18" text-anchor="middle" font-size="9.5" font-weight="900" fill="#334155">右膝内側面（鵞足へ向かう最前方の細長い筋）</text>
+        <path d="M 146 28 L 204 28 L 198 142 L 154 142 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6" />
+        <path d="M 150 32 Q 162 84, 174 128" fill="none" stroke="#dc2626" stroke-width="6" stroke-linecap="round" />
+        <path d="M 176 32 L 178 128 M 196 32 Q 190 84, 182 128" fill="none" stroke="#94a3b8" stroke-width="4" />
+        <line x1="88" y1="74" x2="152" y2="74" stroke="#dc2626" stroke-width="3" />
+        <text x="64" y="78" text-anchor="middle" font-size="9" font-weight="900" fill="#dc2626">矢印の筋</text>
+      </svg>`;
+      if (fig === "f96") return `<svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
+        <text x="180" y="18" text-anchor="middle" font-size="9.5" font-weight="900" fill="#334155">右下腿外側面（腓骨頭→外果後方へ走行）</text>
+        <path d="M 156 28 L 204 28 L 196 138 L 164 138 Z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6" />
+        <path d="M 178 36 L 182 128 L 170 142" fill="none" stroke="#dc2626" stroke-width="6" stroke-linecap="round" />
+        <line x1="266" y1="84" x2="188" y2="84" stroke="#dc2626" stroke-width="3" />
+        <text x="296" y="88" text-anchor="middle" font-size="9" font-weight="900" fill="#dc2626">矢印の筋</text>
+      </svg>`;
+      if (fig === "f99") return `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
+        <text x="180" y="18" text-anchor="middle" font-size="9.5" font-weight="900" fill="#334155">右下肢：膝屈曲位での下腿『外旋』運動</text>
+        <line x1="120" y1="68" x2="196" y2="68" stroke="#475569" stroke-width="8" stroke-linecap="round" />
+        <line x1="196" y1="68" x2="196" y2="128" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round" />
+        <path d="M 172 110 A 26 10 0 1 0 220 110" fill="none" stroke="#dc2626" stroke-width="3" />
+        <text x="274" y="114" text-anchor="middle" font-size="9" font-weight="900" fill="#dc2626">↻ 下腿外旋</text>
+      </svg>`;
+      if (fig === "f107") return `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
+        <text x="180" y="18" text-anchor="middle" font-size="9.5" font-weight="900" fill="#334155">右下肢のストレッチ肢位：股関節『伸展・内転・外旋』</text>
+        <rect x="66" y="42" width="228" height="86" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8" />
+        <text x="180" y="76" text-anchor="middle" font-size="11" font-weight="900" fill="#1e3a8a">股関節：伸展 ＋ 内転 ＋ 外旋</text>
+        <text x="180" y="106" text-anchor="middle" font-size="9" font-weight="800" fill="#dc2626">→ この逆の作用をもつ筋が最も伸張される！</text>
+      </svg>`;
+      if (fig === "f123") return `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
+        <text x="180" y="18" text-anchor="middle" font-size="9.5" font-weight="900" fill="#334155">体幹の伸展（後屈）運動（左＝前方／右＝後方）</text>
+        <path d="M 180 132 Q 166 86, 206 42" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round" />
+        <circle cx="212" cy="34" r="10" fill="#1d4ed8" />
+        <path d="M 164 128 Q 152 84, 192 40" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="4,2" />
+        <text x="92" y="84" text-anchor="middle" font-size="9" font-weight="900" fill="#dc2626">前面の靱帯が緊張！</text>
+      </svg>`;
+      return `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
+        <text x="180" y="18" text-anchor="middle" font-size="9.5" font-weight="900" fill="#334155">体幹の『右回旋』運動（右肩を後ろへ引く）</text>
+        <circle cx="180" cy="44" r="12" fill="#0f766e" />
+        <rect x="148" y="60" width="64" height="72" rx="14" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+        <path d="M 134 94 A 48 16 0 0 1 226 94" fill="none" stroke="#dc2626" stroke-width="3.5" />
+        <text x="180" y="114" text-anchor="middle" font-size="10" font-weight="900" fill="#dc2626">↻ 体幹 右回旋</text>
+      </svg>`;
+    }
+
+    const KokushiModule = (() => {
+      let qs = [], idx = 0, sel = new Set(), answered = false, okCnt = 0, missed = [];
+
+      function showView(id) { document.querySelectorAll(".kokushi-view").forEach(v => v.classList.remove("active")); document.getElementById(id).classList.add("active"); document.getElementById("kokushiOverlay").scrollTop = 0; }
+      function loadRec() {
+        try {
+          const r = JSON.parse(localStorage.getItem(KOKUSHI_KEY) || "{}");
+          const valid = new Set(KOKUSHI_DATA.map(q => q.id));
+          return { cleared:[...new Set((r.cleared||[]).filter(i=>valid.has(i)))], weak:[...new Set((r.weak||[]).filter(i=>valid.has(i)))] };
+        } catch (e) { return { cleared:[], weak:[] }; }
+      }
+      function saveRec(r) { try { localStorage.setItem(KOKUSHI_KEY, JSON.stringify({ cleared:[...new Set(r.cleared)], weak:[...new Set(r.weak)] })); } catch (e) {} }
+
+      function updateEntryBadge() {
+        const r = loadRec(), tot = KOKUSHI_DATA.length, pct = Math.round((r.cleared.length / tot) * 100);
+        document.getElementById("kokushiEntryBadge").textContent = `クリア済 ${r.cleared.length} / ${tot}問`;
+        document.getElementById("kokushiEntryMiniBar").style.width = `${pct}%`;
+      }
+
+      function openStart() {
+        stopTimer(); playSound("tap");
+        const r = loadRec(), tot = KOKUSHI_DATA.length, pct = Math.round((r.cleared.length / tot) * 100);
+        document.getElementById("kokushiStartProgressText").textContent = `クリア済 ${r.cleared.length} / ${tot}問`;
+        document.getElementById("kokushiStartProgressPct").textContent = `${pct}%`;
+        document.getElementById("kokushiStartProgressBar").style.width = `${pct}%`;
+        document.getElementById("cntU").textContent = String(KOKUSHI_DATA.filter(q=>q.cat==="u").length);
+        document.getElementById("cntL").textContent = String(KOKUSHI_DATA.filter(q=>q.cat==="l").length);
+        document.getElementById("cntT").textContent = String(KOKUSHI_DATA.filter(q=>q.cat==="t").length);
+        document.getElementById("cntR").textContent = String(KOKUSHI_DATA.filter(q=>q.cat==="r").length);
+        document.getElementById("kWeakCount").textContent = String(r.weak.length);
+        document.getElementById("kBtnWeak").disabled = r.weak.length === 0;
+        document.getElementById("kokushiOverlay").classList.add("open");
+        showView("kokushiStartView");
+      }
+
+      function closeOverlay() { playSound("tap"); document.getElementById("kokushiOverlay").classList.remove("open"); renderStartScreen(); }
+
+      function startSession(course) {
+        playSound("tap"); const r = loadRec();
+        if (course === "weak") qs = shuffle(KOKUSHI_DATA.filter(q => r.weak.includes(q.id)));
+        else if (course === "sessionMissed") qs = shuffle([...missed]);
+        else if (course === "rand10") qs = shuffle(KOKUSHI_DATA).slice(0, 10);
+        else if (course === "rand20") qs = shuffle(KOKUSHI_DATA).slice(0, 20);
+        else qs = shuffle(KOKUSHI_DATA.filter(q => q.cat === course));
+        if (!qs.length) { openStart(); return; }
+        idx = 0; okCnt = 0; missed = [];
+        showView("kokushiPlayView"); renderQ();
+      }
+
+      function renderQ() {
+        const q = qs[idx], req = q.answers.length;
+        const catNames = { u:"💪 上肢・肩甲帯", l:"🦵 下肢・足部", t:"🧍 体幹・頭頸", r:"🫁 呼吸・収縮" };
+        sel = new Set(); answered = false;
+        document.getElementById("kMetaBadge").textContent = `問${q.num}（${q.meta}）`;
+        document.getElementById("kCatBadge").textContent = catNames[q.cat] || "運動学";
+        const tb = document.getElementById("kTypeBadge");
+        tb.className = `kokushi-type-badge ${req > 1 ? "multi" : "single"}`;
+        tb.textContent = req > 1 ? `${req}つ選べ` : "1つ選べ";
+        document.getElementById("kPlayProgress").textContent = `${idx + 1} / ${qs.length}`;
+        document.getElementById("kQuestionText").textContent = q.question;
+
+        const figBox = document.getElementById("kFigBox");
+        if (q.fig) { figBox.style.display = "block"; figBox.innerHTML = buildKokushiFig(q.fig); }
+        else { figBox.style.display = "none"; figBox.innerHTML = ""; }
+
+        document.getElementById("kExplainCard").className = "kokushi-explain-card";
+        const sb = document.getElementById("kSubmitBtn"); sb.style.display = "block"; sb.disabled = true;
+        sb.textContent = req > 1 ? `${req}つ選んで解答を決定` : "解答を決定";
+        renderChoices();
+      }
+
+      function renderChoices() {
+        const q = qs[idx], list = document.getElementById("kChoicesList"); list.innerHTML = "";
+        const validSet = new Set(q.anyCorrect ? q.anyCorrect : q.answers);
+        q.choices.forEach((txt, i) => {
+          const n = i + 1, btn = document.createElement("button"); btn.type = "button"; btn.className = "kokushi-choice-btn";
+          if (!answered) { if (sel.has(n)) btn.classList.add("selected"); }
+          else {
+            btn.disabled = true;
+            if (validSet.has(n)) btn.classList.add("is-correct");
+            else if (sel.has(n)) btn.classList.add("is-wrong");
+          }
+          btn.innerHTML = `<span class="kokushi-choice-num">${n}</span><span>${escapeHtml(txt)}</span>`;
+          btn.onclick = () => {
+            if (answered) return;
+            playSound("tap");
+            const req = q.answers.length;
+            if (req === 1) { sel.clear(); sel.add(n); }
+            else { if (sel.has(n)) sel.delete(n); else if (sel.size < req) sel.add(n); }
+            document.getElementById("kSubmitBtn").disabled = sel.size !== req;
+            renderChoices();
+          };
+          list.appendChild(btn);
+        });
+      }
+
+      function judge() {
+        if (answered) return;
+        answered = true;
+        const q = qs[idx], sortedSel = [...sel].sort((a,b) => a - b);
+        let isOk = false;
+        if (q.anyCorrect) isOk = sortedSel.length === 1 && q.anyCorrect.includes(sortedSel[0]);
+        else {
+          const sortedAns = [...q.answers].sort((a,b) => a - b);
+          isOk = sortedSel.length === sortedAns.length && sortedSel.every((v,i) => v === sortedAns[i]);
+        }
+
+        const r = loadRec();
+        if (isOk) { playSound("ok"); okCnt++; if (!r.cleared.includes(q.id)) r.cleared.push(q.id); r.weak = r.weak.filter(i => i !== q.id); }
+        else { playSound("ng"); missed.push(q); if (!r.weak.includes(q.id)) r.weak.push(q.id); }
+        saveRec(r); updateEntryBadge();
+        document.getElementById("kSubmitBtn").style.display = "none";
+        renderChoices();
+
+        const ec = document.getElementById("kExplainCard"); ec.className = `kokushi-explain-card open ${isOk ? "ok" : "ng"}`;
+        const jt = document.getElementById("kJudgeTitle"); jt.className = `kokushi-judge-title ${isOk ? "ok" : "ng"}`;
+        const ansDisp = q.anyCorrect ? q.anyCorrect.join(" または ") : q.answers.join("・");
+        jt.innerHTML = `<span>${isOk ? "⭕ 正解！" : "❌ 不正解…"}</span><span style="font-size:0.82rem;">正解：${ansDisp}</span>`;
+
+        const mn = document.getElementById("kMultiNote");
+        if (q.anyCorrect) { mn.textContent = `※厚生労働省 複数正解問題（${q.anyCorrect.join(" または ")}のいずれかで正解）`; mn.style.display = "block"; }
+        else mn.style.display = "none";
+        document.getElementById("kPointBox").innerHTML = `<strong>💡 要点解説：</strong>${escapeHtml(q.point)}`;
+        document.getElementById("kNextBtn").textContent = (idx + 1 < qs.length) ? "次の問題へ ▶" : "結果を見る ▶";
+      }
+
+      function next() {
+        playSound("tap"); idx++;
+        if (idx < qs.length) { renderQ(); document.getElementById("kokushiOverlay").scrollTop = 0; }
+        else {
+          playSound("clear");
+          const rate = Math.round((okCnt / qs.length) * 100), rank = rate === 100 ? "S" : (rate >= 80 ? "A" : "B");
+          const r = loadRec(), rb = document.getElementById("kRankBadge"); rb.textContent = rank; rb.className = `rank-badge ${rank}`;
+          document.getElementById("kResultSub").textContent = rank === "S" ? "全問正解パーフェクト！" : (rank === "A" ? "素晴らしい高得点！" : "解説を見直して弱点復習しよう！");
+          document.getElementById("kFinalScore").textContent = `${okCnt} / ${qs.length}問`;
+          document.getElementById("kFinalRate").textContent = `${rate}%`;
+          document.getElementById("kFinalCleared").textContent = `${r.cleared.length} / ${KOKUSHI_DATA.length}問`;
+          document.getElementById("kMissTitle").textContent = missed.length ? `今回間違えた問題（${missed.length}問）` : "今回の結果";
+          document.getElementById("kMissList").innerHTML = missed.length
+            ? missed.map(q => `<div class="review-item"><div style="font-size:0.71rem; font-weight:800; color:#b45309;">問${q.num}（${escapeHtml(q.meta)}）</div><div style="font-weight:800;">${escapeHtml(q.question)}</div><div style="color:var(--muted);">💡 ${escapeHtml(q.point)}</div></div>`).join("")
+            : `<div class="perfect-box">🎉 全問正解パーフェクト！</div>`;
+          const wb = document.getElementById("kResultWeakBtn");
+          wb.style.display = missed.length ? "block" : "none";
+          document.getElementById("kResultWeakCount").textContent = String(missed.length);
+          showView("kokushiResultView");
+        }
+      }
+
+      function init() {
+        document.getElementById("kokushiEntryBtn").onclick = openStart;
+        document.getElementById("kokushiCloseBtn").onclick = closeOverlay;
+        document.getElementById("kResultBackBtn").onclick = closeOverlay;
+        document.getElementById("kBtnRand10").onclick = () => startSession("rand10");
+        document.getElementById("kBtnRand20").onclick = () => startSession("rand20");
+        document.getElementById("kBtnUpper").onclick  = () => startSession("u");
+        document.getElementById("kBtnLower").onclick  = () => startSession("l");
+        document.getElementById("kBtnTrunk").onclick  = () => startSession("t");
+        document.getElementById("kBtnResp").onclick   = () => startSession("r");
+        document.getElementById("kBtnWeak").onclick   = () => startSession("weak");
+        document.getElementById("kSubmitBtn").onclick = judge;
+        document.getElementById("kNextBtn").onclick   = next;
+        document.getElementById("kQuitBtn").onclick   = openStart;
+        document.getElementById("kResultWeakBtn").onclick = () => startSession("sessionMissed");
+        document.getElementById("kToTopBtn").onclick  = openStart;
+      }
+      return { init, updateEntryBadge };
+    })();
+
+    /* =========================================================================
+       11. イベントリスナー登録・初期化
+       ========================================================================= */
+    document.getElementById("soundToggle").onclick = (e) => { soundOn = !soundOn; e.target.textContent = soundOn ? "🔊 音 ON" : "🔇 音 OFF"; if (soundOn) playSound("tap"); };
+
+    document.getElementById("tabVisualBtn").onclick  = () => { playSound("tap"); activeTab = "visual";  renderStartScreen(); };
+    document.getElementById("tabMatchBtn").onclick   = () => { playSound("tap"); activeTab = "match";   renderStartScreen(); };
+    document.getElementById("tabSortBtn").onclick    = () => { playSound("tap"); activeTab = "sort";    renderStartScreen(); };
+    document.getElementById("tabSummaryBtn").onclick = () => { playSound("tap"); activeTab = "summary"; renderStartScreen(); };
+
+    document.getElementById("subMapBtn").onclick   = () => { playSound("tap"); visualSub = "map";   renderStartScreen(); };
+    document.getElementById("subTwistBtn").onclick = () => { playSound("tap"); visualSub = "twist"; renderStartScreen(); };
+    document.getElementById("subRespBtn").onclick  = () => { playSound("tap"); visualSub = "resp";  renderStartScreen(); };
+    document.getElementById("subQuizBtn").onclick  = () => { playSound("tap"); visualSub = "quiz";  renderStartScreen(); };
+
+    document.querySelectorAll("[data-scap]").forEach(b => { b.onclick = () => { playSound("tap"); scapMode = b.dataset.scap; renderMapView(); }; });
+    document.getElementById("rotRightBtn").onclick = () => { playSound("tap"); rotMode = "right"; renderMapView(); };
+    document.getElementById("rotLeftBtn").onclick  = () => { playSound("tap"); rotMode = "left";  renderMapView(); };
+
+    document.getElementById("twKneeBtn").onclick = () => { playSound("tap"); twistMode = "knee"; renderTwistView(); };
+    document.getElementById("twFootBtn").onclick = () => { playSound("tap"); twistMode = "foot"; renderTwistView(); };
+    document.getElementById("twArmBtn").onclick  = () => { playSound("tap"); twistMode = "arm";  renderTwistView(); };
+
+    document.querySelectorAll("[data-resp]").forEach(b => { b.onclick = () => { playSound("tap"); respMode = b.dataset.resp; renderRespView(); }; });
+    document.querySelectorAll("[data-ecc]").forEach(b => { b.onclick = () => { playSound("tap"); eccMode = b.dataset.ecc; renderRespView(); }; });
+
+    document.getElementById("startVQuizBtn").onclick = startVQuiz;
+    document.getElementById("startMatchBtn").onclick = () => startMatchGame(false);
+    document.getElementById("weakMatchBtn").onclick  = () => startMatchGame(true);
+    document.getElementById("startSortBtn").onclick  = () => startSortGame(false);
+    document.getElementById("weakSortBtn").onclick   = () => startSortGame(true);
+
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("sortPlayScreen").classList.contains("active")) return;
+      if (document.getElementById("kokushiOverlay").classList.contains("open")) return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); handleSortAnswer("left"); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); handleSortAnswer("right"); }
+    });
+
+    document.getElementById("summarySearch").addEventListener("input", renderCheatList);
+
+    const backHome = () => { stopTimer(); playSound("tap"); renderStartScreen(); showScreen("startScreen"); };
+    document.getElementById("quitVqBtn").onclick = backHome;
+    document.getElementById("quitMatchBtn").onclick = backHome;
+    document.getElementById("quitSortBtn").onclick = backHome;
+    document.getElementById("backHomeBtn").onclick = backHome;
+
+    document.getElementById("retryBtn").onclick = () => {
+      if (!lastSession) { backHome(); return; }
+      if (lastSession.tab === "vquiz") startVQuiz();
+      else if (lastSession.tab === "match") { selectedMatchCourse = lastSession.courseId; startMatchGame(lastSession.isWeak); }
+      else { selectedSortCourse = lastSession.courseId; startSortGame(lastSession.isWeak); }
+    };
+
+    KokushiModule.init();
+    renderStartScreen();
+  </script>
+</body>
+</html>
