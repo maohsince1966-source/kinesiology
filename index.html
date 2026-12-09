@@ -173,13 +173,13 @@
     .kokushi-mini-track { width: 100%; height: 6px; background: rgba(255,255,255,0.3); border-radius: 999px; overflow: hidden; }
     .kokushi-mini-fill { height: 100%; background: #ffffff; border-radius: 999px; transition: width 0.3s ease; }
 
-    /* 1段4等分タブ */
+    /* 1段3等分タブ（将来の図解タブ追加時は repeat(4, 1fr) に変更） */
     .game-tabs {
       position: sticky;
       top: 6px;
       z-index: 40;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 4px;
       background: rgba(226, 232, 240, 0.94);
       backdrop-filter: blur(6px);
@@ -716,20 +716,20 @@
         <!-- サブ4：🎯 運動学ビジュアルクイズ（全10問） -->
         <div id="vQuizIntroView" style="display:none; flex-direction:column; gap:11px;">
           <div class="section-card">
-            <p class="section-title">🎯 運動学ビジュアルタップクイズ（全10問）</p>
-            <div class="intro-box">
-              肩甲骨・体幹回旋・膝＆足のねじれ・呼吸筋のSVG図上から、問題に合う<strong>筋や領域を直接タップ</strong>して回答します！
-            </div>
-          </div>
-          <button id="startVQuizBtn" class="primary-btn" type="button">🎯 ビジュアルクイズをスタート！（全10問）</button>
-          <div id="vQuizBestText" class="best-record"></div>
-        </div>
-      </div>
+      <!-- 1段3等分タブ -->
+      <nav class="game-tabs" aria-label="学習モード切替">
+        <!-- [拡張ポイント] 将来ここに「図解＆クイズ」タブボタンを追加できます -->
+        <button id="tabMatchBtn" class="game-tab-btn active" type="button"><span class="tab-icon">⚡</span><span class="tab-label">マッチング</span></button>
+        <button id="tabSortBtn" class="game-tab-btn" type="button"><span class="tab-icon">🎯</span><span class="tab-label">高速仕分け</span></button>
+        <button id="tabSummaryBtn" class="game-tab-btn" type="button"><span class="tab-icon">📖</span><span class="tab-label">まとめ図鑑</span></button>
+      </nav>
+
+      <!-- [拡張ポイント] 将来ここに「図解＆クイズ」タブパネル（#panelVisual）を追加できます -->
 
       <!-- ==========================================
-           タブ②：⚡ マッチング（全36ペア）
+           タブ①：⚡ マッチング（全36ペア）
            ========================================== -->
-      <div id="panelMatch" class="tab-panel">
+      <div id="panelMatch" class="tab-panel active">
         <div class="section-card">
           <p class="section-title">コースを選ぶ（全36ペア・5ペアずつ出題）</p>
           <div id="matchCourseList" class="mode-list"></div>
@@ -742,7 +742,7 @@
       </div>
 
       <!-- ==========================================
-           タブ③：🎯 高速仕分け（3コース）
+           タブ②：🎯 高速仕分け（3コース）
            ========================================== -->
       <div id="panelSort" class="tab-panel">
         <div class="section-card">
@@ -757,7 +757,7 @@
       </div>
 
       <!-- ==========================================
-           タブ④：📖 まとめ図鑑（131問攻略チートシート）
+           タブ③：📖 まとめ図鑑（131問攻略チートシート）
            ========================================== -->
       <div id="panelSummary" class="tab-panel">
         <div class="section-card" style="padding:12px;">
@@ -853,7 +853,7 @@
     </section>
 
     <!-- ==========================================
-         3. プレイ画面（⚡ マッチング）
+         2. プレイ画面（⚡ マッチング）
          ========================================== -->
     <section id="matchPlayScreen" class="screen">
       <div class="status-bar">
@@ -995,51 +995,8 @@
 
   <script>
     /* =========================================================================
-       1. 図解データ（肩甲骨・体幹回旋・ねじれ対比・呼吸筋・遠心性収縮・図クイズ10問）
-       ========================================================================= */
-    const SCAP_DATA = {
-      upRot:   { name:"上方回旋", muscles:"前鋸筋・僧帽筋（上部・下部）", rot:-20, dx:8, dy:-4, point:"上肢挙上時に肩甲上腕リズム（2:1）で必須！前鋸筋と僧帽筋上部の共通作用。" },
-      downRot: { name:"下方回旋", muscles:"菱形筋・小胸筋・肩甲挙筋", rot:18, dx:-6, dy:4, point:"肩甲挙筋・菱形筋・小胸筋はすべて『下方回旋』！" },
-      elev:    { name:"挙上", muscles:"僧帽筋上部・肩甲挙筋・菱形筋", rot:0, dx:0, dy:-14, point:"肩をすくめる動き。小胸筋や僧帽筋下部は下制。" },
-      depr:    { name:"下制", muscles:"僧帽筋下部・小胸筋・鎖骨下筋・広背筋", rot:0, dx:0, dy:14, point:"菱形筋は挙上であり下制しない（第43回・48回出題）！" },
-      abd:     { name:"外転（前方突出）", muscles:"前鋸筋・小胸筋", rot:-4, dx:14, dy:0, point:"前鋸筋は肩甲骨を胸郭に押し付ける作用も持つ。" },
-      add:     { name:"内転（後方牽引）", muscles:"僧帽筋中部・菱形筋", rot:4, dx:-12, dy:0, point:"左右の肩甲骨を脊柱へ寄せる動き。" }
-    };
-
-    const TWIST_DATA = {
-      knee: { title:"🦵 膝関節の内外旋（屈曲位）", leftT:"内旋（内側へねじる）", leftM:"半腱様筋・半膜様筋・縫工筋・薄筋（鵞足）＋膝窩筋", rightT:"外旋（外側へねじる）", rightM:"大腿二頭筋・大腿筋膜張筋", point:"『大腿二頭筋＝外旋』『縫工筋・半腱・半膜・薄筋・膝窩筋＝内旋』は鉄板！" },
-      foot: { title:"🦶 足部の内外がえし（距骨下関節）", leftT:"内がえし（足底を内側へ）", leftM:"後脛骨筋・前脛骨筋・長趾屈筋・長母趾屈筋・長母趾伸筋", rightT:"外がえし（足底を外側へ）", rightM:"長腓骨筋・短腓骨筋・第3腓骨筋・長趾伸筋", point:"『脛骨筋＆長母趾伸筋＝内がえし』『腓骨筋群＆長趾伸筋＝外がえし』！" },
-      arm:  { title:"💪 前腕の回内・回外と上腕筋", leftT:"回内（手のひらを下へ）", leftM:"円回内筋・方形回内筋・橈側手根屈筋・腕橈骨筋(回外位から)", rightT:"回外（手のひらを上へ）", rightM:"上腕二頭筋・回外筋・腕橈骨筋(回内位から)", point:"腕橈骨筋は回内・回外の両方に働く！上腕筋は純粋に『肘屈曲のみ』！" }
-    };
-
-    const RESP_DATA = {
-      qIn: { name:"安静吸気", muscles:"横隔膜（主動作筋）・外肋間筋", desc:"横隔膜が収縮して下降し、外肋間筋が肋骨を引き上げ胸腔内が陰圧になる。上部胸郭は前上方へ拡張（ポンプハンドル）。" },
-      qEx: { name:"安静呼気", muscles:"筋弛緩（受動的）※内肋間筋の補助", desc:"安静時の呼気は横隔膜と外肋間筋の弛緩による肺の弾性収縮力で受動的に行われる。" },
-      fIn: { name:"努力（強制）吸気", muscles:"胸鎖乳突筋・斜角筋群・大/小胸筋・僧帽筋・肩甲挙筋・内肋間筋前部", desc:"胸郭をさらに大きく広げるため、頸部・肩甲帯の補助筋が総動員される。" },
-      fEx: { name:"努力（強制）呼気", muscles:"腹直筋・外/内腹斜筋・腹横筋・内肋間筋横後部・胸横筋・肋下筋", desc:"腹筋群が腹圧を高めて横隔膜を押し上げ、内肋間筋横後部・胸横筋が胸郭を引き下げる。" }
-    };
-
-    const ECC_DATA = {
-      pull: { name:"懸垂で体をゆっくり下ろす", muscles:"上腕二頭筋・広背筋（遠心性収縮）", desc:"重力で下に引っ張られる（肘伸展・肩屈曲方向）のを、肘屈筋（上腕二頭筋）と肩伸筋（広背筋）が伸びながらブレーキをかける！" },
-      sit:  { name:"着座・しゃがみ込む動作", muscles:"大腿四頭筋・ヒラメ筋（遠心性収縮）", desc:"重力で膝が曲がり足関節が背屈するのを、膝伸筋（大腿四頭筋）と足底屈筋（ヒラメ筋）が伸びながら制御する！" },
-      arm:  { name:"頭上の手をゆっくり下ろす", muscles:"三角筋前部線維（遠心性収縮）", desc:"重力で腕が落ちる（肩伸展方向）のを、肩屈筋である三角筋前部線維が伸びながらゆっくり下ろす！" }
-    };
-
-    const VQUIZ_DATA = [
-      { id:"vq1", type:"scap", target:"upRot",   prompt:"前鋸筋と僧帽筋上部線維に共通する肩甲骨の運動をタップ！", hint:"前鋸筋・僧帽筋（上/下部）＝上方回旋！" },
-      { id:"vq2", type:"scap", target:"downRot", prompt:"菱形筋・小胸筋・肩甲挙筋が共通して行う肩甲骨の運動をタップ！", hint:"菱形筋・小胸筋・肩甲挙筋＝下方回旋！" },
-      { id:"vq3", type:"rot",  target:"rInt",    prompt:"体幹を『右回旋』させるときに働く腹斜筋（右側）をタップ！", hint:"右回旋＝右内腹斜筋（同側）＋左外腹斜筋（対側）！" },
-      { id:"vq4", type:"rot",  target:"lExt",    prompt:"体幹を『右回旋』させるときに働く腹斜筋（左側）をタップ！", hint:"外腹斜筋は対側回旋のため、右回旋では左外腹斜筋が働く！" },
-      { id:"vq5", type:"twist",mode:"knee", target:"right", prompt:"膝関節屈曲位で『大腿二頭筋』が下腿を回旋させる方向をタップ！", hint:"大腿二頭筋・大腿筋膜張筋＝膝外旋！" },
-      { id:"vq6", type:"twist",mode:"foot", target:"left",  prompt:"『後脛骨筋・前脛骨筋・長母趾伸筋』が足部に起こす運動をタップ！", hint:"脛骨筋と長母趾伸筋はすべて『内がえし』！" },
-      { id:"vq7", type:"twist",mode:"foot", target:"right", prompt:"『長腓骨筋・短腓骨筋・第3腓骨筋』が足部に起こす運動をタップ！", hint:"腓骨筋群はすべて『外がえし』！" },
-      { id:"vq8", type:"twist",mode:"arm",  target:"right", prompt:"『上腕二頭筋』が前腕に対して行う運動をタップ！", hint:"上腕二頭筋は強力な前腕回外筋！" },
-      { id:"vq9", type:"resp", target:"fIn",     prompt:"『胸鎖乳突筋・斜角筋・小胸筋』が働く呼吸区分をタップ！", hint:"胸鎖乳突筋・斜角筋・大小胸筋＝努力吸気！" },
-      { id:"vq10",type:"resp", target:"fEx",     prompt:"『腹横筋・胸横筋・腹直筋』が働く呼吸区分をタップ！", hint:"腹筋群・胸横筋・内肋間筋横後部＝努力呼気！" }
-    ];
-
-    /* =========================================================================
-       2. マッチング（全36ペア）・高速仕分け（3コース計42問）・グループお題
+       1. マッチング（全36ペア）・高速仕分け（3コース計42問）・グループお題
+       （※将来「図解＆クイズ」タブを追加する際は、この上に図解データを配置）
        ========================================================================= */
     const MATCH_ITEMS = [
       // 💪 上肢・肩甲帯（12ペア）
@@ -1570,27 +1527,27 @@
       if (isOk) { playSound("ok"); renderVQuizQ({ target:q.target, wrong:null }); showToast("vqToast", `⭕ 正解！ ${q.hint}`, vqState, true); }
       else {
         playSound("ng"); vqState.missCount++; document.getElementById("vqMiss").textContent = String(vqState.missCount);
-        vqState.missedList.push(q); renderVQuizQ({ target:q.target, wrong:partId }); showToast("vqToast", `❌ 不正解… ${q.hint}`, vqState, false);
-      }
-      setTimeout(() => {
-        vqState.index++;
-        if (vqState.index >= vqState.questions.length) {
-          stopTimer(); elapsedSec = (performance.now() - startTime) / 1000; playSound("clear");
-          const rank = calcRank(vqState.missCount), isNew = saveRecord("vquiz_10", elapsedSec, rank);
-          const rate = Math.round(((vqState.questions.length - vqState.missedList.length) / vqState.questions.length) * 100);
-          renderCommonResult({
-            rank, timeSec:elapsedSec, misses:vqState.missCount, isNewRecord:isNew, thirdLabel:"正答率", thirdValue:`${rate}%`,
-            reviewTitle: vqState.missedList.length ? "今回ミスした図クイズ" : "今回の結果",
-            reviewHtml: vqState.missedList.length
-              ? vqState.missedList.map(m => `<div class="review-item"><div class="review-name">${escapeHtml(m.prompt)}</div><div style="color:var(--muted);">💡 ${escapeHtml(m.hint)}</div></div>`).join("")
-              : `<div class="perfect-box">🎉 全10問パーフェクト！</div>`
-          });
-        } else { vqState.isLocked = false; renderVQuizQ(); }
-      }, isOk ? 650 : 1200);
+    let activeTab = "match";
+
+    let selectedMatchCourse = "u";
+    let selectedSortCourse = "A";
+    let summaryFilter = "すべて";
+    let lastSession = null;
+
+    let timerInterval = null, startTime = 0, elapsedSec = 0;
+    let matchState = { courseId:"u", isWeakMode:false, playedList:[], batches:[], batchIndex:0, currentBatch:[], selectedLeft:null, selectedRight:null, matchedInBatch:0, clearedTotal:0, missCount:0, combo:0, maxCombo:0, missedSet:new Set(), hintTimer:null };
+    let sortState = { courseId:"A", isWeakMode:false, weakField:"weakSortAIds", questions:[], index:0, missCount:0, missedList:[], isLocked:false, hintTimer:null };
+
+    function showScreen(id) { document.querySelectorAll(".screen").forEach(s => s.classList.remove("active")); document.getElementById(id).classList.add("active"); window.scrollTo({ top:0, behavior:"instant" }); }
+    function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+    function startTimer(elId) {
+      stopTimer(); startTime = performance.now(); elapsedSec = 0;
+      document.getElementById(elId).textContent = "0.0";
+      timerInterval = setInterval(() => { elapsedSec = (performance.now() - startTime) / 1000; document.getElementById(elId).textContent = elapsedSec.toFixed(1); }, 100);
     }
 
     /* =========================================================================
-       8. マッチング（5ペアずつ）＆ 高速仕分け（3コース）
+       6. マッチング（5ペアずつ）＆ 高速仕分け（3コース）
        ========================================================================= */
     function startMatchGame(isWeak = false) {
       playSound("tap"); lastSession = { tab:"match", courseId:selectedMatchCourse, isWeak };
@@ -1744,32 +1701,13 @@
 
     function renderStartScreen() {
       KokushiModule.updateEntryBadge();
-      ["visual","match","sort","summary"].forEach(t => {
+      ["match","sort","summary"].forEach(t => {
         const cap = t.charAt(0).toUpperCase() + t.slice(1);
         document.getElementById(`tab${cap}Btn`).classList.toggle("active", activeTab === t);
         document.getElementById(`panel${cap}`).classList.toggle("active", activeTab === t);
       });
 
       const st = loadStorage();
-      document.getElementById("subMapBtn").classList.toggle("active", visualSub === "map");
-      document.getElementById("subTwistBtn").classList.toggle("active", visualSub === "twist");
-      document.getElementById("subRespBtn").classList.toggle("active", visualSub === "resp");
-      document.getElementById("subQuizBtn").classList.toggle("active", visualSub === "quiz");
-
-      document.getElementById("mapView").style.display        = visualSub === "map"   ? "flex" : "none";
-      document.getElementById("twistView").style.display      = visualSub === "twist" ? "flex" : "none";
-      document.getElementById("respView").style.display       = visualSub === "resp"  ? "flex" : "none";
-      document.getElementById("vQuizIntroView").style.display = visualSub === "quiz"  ? "flex" : "none";
-
-      if (activeTab === "visual") {
-        if (visualSub === "map") renderMapView();
-        else if (visualSub === "twist") renderTwistView();
-        else if (visualSub === "resp") renderRespView();
-        else {
-          const r = st.records["vquiz_10"];
-          document.getElementById("vQuizBestText").textContent = r ? `最高記録：ランク ${r.bestRank} ／ ${r.bestTime.toFixed(1)}秒` : "まだクリア記録がありません";
-        }
-      }
 
       renderCourseButtons("matchCourseList", MATCH_COURSES, selectedMatchCourse, "match", id => { selectedMatchCourse = id; });
       const wm = st.weakMatchIds.filter(id => MATCH_ITEMS.some(x => x.id === id));
@@ -2072,32 +2010,14 @@
     })();
 
     /* =========================================================================
-       11. イベントリスナー登録・初期化
+       9. イベントリスナー登録・初期化
        ========================================================================= */
     document.getElementById("soundToggle").onclick = (e) => { soundOn = !soundOn; e.target.textContent = soundOn ? "🔊 音 ON" : "🔇 音 OFF"; if (soundOn) playSound("tap"); };
 
-    document.getElementById("tabVisualBtn").onclick  = () => { playSound("tap"); activeTab = "visual";  renderStartScreen(); };
     document.getElementById("tabMatchBtn").onclick   = () => { playSound("tap"); activeTab = "match";   renderStartScreen(); };
     document.getElementById("tabSortBtn").onclick    = () => { playSound("tap"); activeTab = "sort";    renderStartScreen(); };
     document.getElementById("tabSummaryBtn").onclick = () => { playSound("tap"); activeTab = "summary"; renderStartScreen(); };
 
-    document.getElementById("subMapBtn").onclick   = () => { playSound("tap"); visualSub = "map";   renderStartScreen(); };
-    document.getElementById("subTwistBtn").onclick = () => { playSound("tap"); visualSub = "twist"; renderStartScreen(); };
-    document.getElementById("subRespBtn").onclick  = () => { playSound("tap"); visualSub = "resp";  renderStartScreen(); };
-    document.getElementById("subQuizBtn").onclick  = () => { playSound("tap"); visualSub = "quiz";  renderStartScreen(); };
-
-    document.querySelectorAll("[data-scap]").forEach(b => { b.onclick = () => { playSound("tap"); scapMode = b.dataset.scap; renderMapView(); }; });
-    document.getElementById("rotRightBtn").onclick = () => { playSound("tap"); rotMode = "right"; renderMapView(); };
-    document.getElementById("rotLeftBtn").onclick  = () => { playSound("tap"); rotMode = "left";  renderMapView(); };
-
-    document.getElementById("twKneeBtn").onclick = () => { playSound("tap"); twistMode = "knee"; renderTwistView(); };
-    document.getElementById("twFootBtn").onclick = () => { playSound("tap"); twistMode = "foot"; renderTwistView(); };
-    document.getElementById("twArmBtn").onclick  = () => { playSound("tap"); twistMode = "arm";  renderTwistView(); };
-
-    document.querySelectorAll("[data-resp]").forEach(b => { b.onclick = () => { playSound("tap"); respMode = b.dataset.resp; renderRespView(); }; });
-    document.querySelectorAll("[data-ecc]").forEach(b => { b.onclick = () => { playSound("tap"); eccMode = b.dataset.ecc; renderRespView(); }; });
-
-    document.getElementById("startVQuizBtn").onclick = startVQuiz;
     document.getElementById("startMatchBtn").onclick = () => startMatchGame(false);
     document.getElementById("weakMatchBtn").onclick  = () => startMatchGame(true);
     document.getElementById("startSortBtn").onclick  = () => startSortGame(false);
@@ -2113,15 +2033,13 @@
     document.getElementById("summarySearch").addEventListener("input", renderCheatList);
 
     const backHome = () => { stopTimer(); playSound("tap"); renderStartScreen(); showScreen("startScreen"); };
-    document.getElementById("quitVqBtn").onclick = backHome;
     document.getElementById("quitMatchBtn").onclick = backHome;
     document.getElementById("quitSortBtn").onclick = backHome;
     document.getElementById("backHomeBtn").onclick = backHome;
 
     document.getElementById("retryBtn").onclick = () => {
       if (!lastSession) { backHome(); return; }
-      if (lastSession.tab === "vquiz") startVQuiz();
-      else if (lastSession.tab === "match") { selectedMatchCourse = lastSession.courseId; startMatchGame(lastSession.isWeak); }
+      if (lastSession.tab === "match") { selectedMatchCourse = lastSession.courseId; startMatchGame(lastSession.isWeak); }
       else { selectedSortCourse = lastSession.courseId; startSortGame(lastSession.isWeak); }
     };
 
